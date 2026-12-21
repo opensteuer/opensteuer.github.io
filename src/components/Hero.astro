@@ -13,7 +13,7 @@ const s = t(lang);
 	<div class="copy">
 		<a class="pill" href={REPO}>
 			<Icon name="github" size="0.95rem" />
-			{s.pill}
+			<span class="pill-text">{s.pill}</span>
 		</a>
 		<h1 id="_top" data-page-title>{s.h1a} <span>{s.h1b}</span></h1>
 		<p class="lead">{s.lead}</p>
@@ -21,7 +21,7 @@ const s = t(lang);
 			<LinkButton href={`${base(lang)}/start/install/`} icon="right-arrow">{s.start}</LinkButton>
 			<LinkButton href={REPO} variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>
 		</div>
-		<div class="works">
+		<div class="works notranslate" translate="no">
 			<span class="label">{s.worksWith}</span>
 			<span><BrandIcon name="claude" size="1.15rem" /> Claude</span>
 			<span><BrandIcon name="copilot" size="1.15rem" /> GitHub Copilot</span>
@@ -81,6 +81,10 @@ const s = t(lang);
 	}
 	.pill {
 		display: inline-flex;
+		max-width: 100%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		align-items: center;
 		gap: 0.45rem;
 		padding: 0.3rem 0.85rem;
@@ -89,6 +93,19 @@ const s = t(lang);
 		color: var(--sl-color-gray-3);
 		font-size: var(--sl-text-sm);
 		text-decoration: none;
+	}
+	@media (max-width: 30rem) {
+		.pill {
+			font-size: var(--sl-text-xs);
+		}
+	}
+	.pill-text {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.pill :global(svg) {
+		flex-shrink: 0;
 	}
 	.pill:hover {
 		color: var(--sl-color-white);

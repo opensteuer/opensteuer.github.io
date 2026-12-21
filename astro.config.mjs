@@ -44,6 +44,7 @@ export default defineConfig({
 			components: {
 				Footer: './src/components/Footer.astro',
 				Hero: './src/components/Hero.astro',
+				Banner: './src/components/LanguageHint.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeToggle.astro',
 				LanguageSelect: './src/components/LanguageToggle.astro',

@@ -13,7 +13,7 @@ const cols = f.cols.map(([title, links]) => ({ title, links: (links as string[][
 
 <footer class="site-footer not-content">
 	<div class="brand">
-		<a href={`${base(lang)}/`} class="name">Open<span>Steuer</span></a>
+		<a href={`${base(lang)}/`} class="name notranslate" translate="no">Open<span>Steuer</span></a>
 		<p>{f.tagline}</p>
 		<a class="gh" href={REPO} aria-label={lang === 'en' ? 'OpenSteuer on GitHub' : 'OpenSteuer auf GitHub'}><Icon name="github" size="1.25rem" /> <span>opensteuer/opensteuer-mcp</span></a>
 	</div>

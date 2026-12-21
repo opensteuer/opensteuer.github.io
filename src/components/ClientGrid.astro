@@ -38,7 +38,7 @@ const panels = tabs ? await Promise.all(clients.map((x) => Astro.slots.render(x.
 					<button type="button" class="client" role="tab" id={`tab-${x.id}`} data-id={x.id} aria-controls={`panel-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
 						<BrandIcon name={x.icon} size="1.5rem" />
 						<span>
-							<strong>{x.name}</strong>
+							<strong translate="no">{x.name}</strong>
 							<small>{x.note}</small>
 						</span>
 					</button>
@@ -54,7 +54,7 @@ const panels = tabs ? await Promise.all(clients.map((x) => Astro.slots.render(x.
 				<a class="client" href={`${base(lang)}/start/connect/#${x.id}`}>
 					<BrandIcon name={x.icon} size="1.25rem" />
 					<span>
-						<strong>{x.name}</strong>
+						<strong translate="no">{x.name}</strong>
 					</span>
 				</a>
 			))}

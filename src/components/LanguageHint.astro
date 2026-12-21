@@ -1,0 +1,74 @@
+---
+// On German pages, visitors whose browser isn't set to German get a hint to the English version instead of a
+// machine translation. Hidden by default; shown by script; dismissal is remembered.
+import { langOf } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const enPath = `/en${Astro.url.pathname}`;
+---
+
+{
+	lang === 'de' && (
+		<div class="lang-hint" hidden lang="en">
+			<span>This site is in German.</span>
+			<a href={enPath} hreflang="en">Read it in English →</a>
+			<button type="button" aria-label="Close">×</button>
+		</div>
+	)
+}
+
+<script>
+	const hint = document.querySelector<HTMLElement>('.lang-hint');
+	const key = 'os-lang-hint';
+	const german = navigator.languages.some((l) => l.toLowerCase().startsWith('de'));
+	if (hint && !german && !localStorage.getItem(key)) hint.hidden = false;
+	hint?.querySelector('button')?.addEventListener('click', () => {
+		hint.hidden = true;
+		localStorage.setItem(key, '1');
+	});
+	hint?.querySelector('a')?.addEventListener('click', () => localStorage.setItem(key, '1'));
+</script>
+
+<style>
+	.lang-hint {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.75rem;
+		padding: 0.5rem 2.5rem 0.5rem 1rem;
+		position: relative;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		text-align: center;
+	}
+	.lang-hint[hidden] {
+		display: none;
+	}
+	a {
+		color: var(--os-green);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	button {
+		position: absolute;
+		right: 0.5rem;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 2rem;
+		height: 2rem;
+		border: 0;
+		background: none;
+		color: var(--sl-color-gray-3);
+		font-size: 1.25rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--sl-color-white);
+	}
+</style>
