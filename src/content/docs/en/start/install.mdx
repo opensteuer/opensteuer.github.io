@@ -37,18 +37,23 @@ If the double-click doesn't work: **Settings → Extensions → Advanced setting
    | macOS (Intel) | `opensteuer-darwin-amd64` |
    | Linux | `opensteuer-linux-amd64` |
 
-   ARM builds end in `-arm64`.
+2. **Windows: double-click the file.** OpenSteuer installs itself and connects to every assistant it finds: Claude Desktop, Claude Code, VS Code (Copilot), Cursor, Codex, Gemini CLI, Antigravity and Windsurf. Existing settings are kept and backed up first.
 
-2. Put it in a fixed place, e.g. `C:\Tools\opensteuer.exe` or `~/bin/opensteuer`.
+   If Windows shows *“Windows protected your PC”*: **More info → Run anyway**.
 
-3. macOS and Linux only:
+3. **macOS and Linux:** run once in Terminal
 
    ```bash
-   chmod +x ~/bin/opensteuer
-   xattr -d com.apple.quarantine ~/bin/opensteuer   # macOS only
+   chmod +x opensteuer-*
+   xattr -d com.apple.quarantine opensteuer-*   # macOS only
+   ./opensteuer-* setup
    ```
 
+4. Restart your assistant and say: *“Help me prepare my 2025 tax return.”*
+
 </Steps>
+
+Using another assistant? See [Connect your assistant](/en/start/connect/).
 
 </TabItem>
 <TabItem label="Source" icon="seti:go">
@@ -63,7 +68,5 @@ go build -o bin/opensteuer ./cmd/opensteuer
 
 </TabItem>
 </Tabs>
-
-<Aside type="tip">Always register the **full path** to the file in your assistant.</Aside>
 
 Calculation, cases, questions, deadlines and ELSTER entries work right away. For the lookup tools, see [Official sources](/en/concepts/sources/).

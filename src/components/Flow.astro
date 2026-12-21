@@ -1,86 +1,378 @@
 ---
+// Animated node graph of the whole flow: you -> assistant -> OpenSteuer (fed by the official sources, writing the
+// local case) -> ELSTER, where you press send. Pulses travel along the edges and the nodes light up in turn.
+// Horizontal on wide screens, vertical on phones; static with reduced motion. No ELSTER logo (its licence forbids it).
 import BrandIcon from './BrandIcon.astro';
 import { langOf, t } from '../i18n';
 
 const s = t(langOf(Astro.locals));
-const icons = ['person', 'chat', 'engine', 'form'] as const;
-const steps = s.flow.map(([title, text], i) => ({ icon: icons[i], title, text }));
+const g = s.graph;
+const [you, ai, os, elster] = s.flow;
 ---
 
-<ol class="flow not-content" aria-label={s.flowAria}>
-	{
-		steps.map((s, i) => (
-			<li class={i === 2 ? 'hl' : ''}>
-				<span class="ic">
-					<BrandIcon name={s.icon} size="1.6rem" color={false} />
-				</span>
-				<strong>{s.title}</strong>
-				<span class="tx">{s.text}</span>
-			</li>
-		))
-	}
-</ol>
+<div class="graph not-content" role="img" aria-label={`${s.flowAria}: ${you[0]}, ${ai[0]}, ${os[0]}, ${elster[0]}`}>
+	<div class="src">
+		<span class="src-label">{g.sourcesLabel}</span>
+		<div class="chips">
+			<span class="chip" style="--d: 2.1s"><b>§</b>{g.sources[0]}</span>
+			<span class="chip" style="--d: 2.2s"><BrandIcon name="form" size="0.9rem" color={false} />{g.sources[1]}</span>
+			<span class="chip" style="--d: 2.3s"><BrandIcon name="engine" size="0.9rem" color={false} />{g.sources[2]}</span>
+		</div>
+	</div>
+	<span class="edge v sv" style="--d: 2.4s"><i></i></span>
+
+	<div class="node you" style="--d: 0s">
+		<span class="ic"><BrandIcon name="person" size="1.35rem" color={false} /></span>
+		<strong>{you[0]}</strong>
+		<span class="tx">{you[1]}</span>
+	</div>
+	<span class="edge h e1" style="--d: 0.6s"><em>{g.edges[0]}</em><i></i></span>
+	<div class="node ai" style="--d: 1.3s">
+		<span class="ic"><BrandIcon name="chat" size="1.35rem" color={false} /></span>
+		<strong>{ai[0]}</strong>
+		<span class="tx">{ai[1]}</span>
+	</div>
+	<span class="edge h e2" style="--d: 1.9s"><em>{g.edges[1]}</em><i></i></span>
+	<div class="node os hl" style="--d: 2.8s">
+		<span class="ic"><BrandIcon name="engine" size="1.35rem" color={false} /></span>
+		<strong translate="no">{os[0]}</strong>
+		<span class="tx">{os[1]}</span>
+	</div>
+	<span class="edge h e3" style="--d: 3.9s"><em>{g.edges[2]}</em><i></i></span>
+	<div class="node elster" style="--d: 4.6s">
+		<span class="ic"><BrandIcon name="form" size="1.35rem" color={false} /></span>
+		<strong translate="no">{elster[0]}</strong>
+		<span class="tx">{elster[1]}</span>
+		<span class="send">{g.send}</span>
+	</div>
+
+	<span class="edge v cv" style="--d: 3.2s"><i></i></span>
+	<div class="case" style="--d: 3.5s">
+		<BrandIcon name="folder" size="1rem" color={false} />
+		<span><strong>{g.case}</strong><small>{g.caseNote}</small></span>
+	</div>
+</div>
 
 <style>
-	.flow {
-		list-style: none;
-		padding: 0;
-		margin: 2rem 0;
+	.graph {
+		--cycle: 6.5s;
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 1.75rem;
-		counter-reset: step;
+		grid-template-columns: 1fr 6rem 1fr 6rem 1fr 6rem 1fr;
+		grid-template-areas:
+			'. . src src src src src'
+			'. . . . sv . .'
+			'you e1 ai e2 os e3 elster'
+			'. . . . cv . .'
+			'. . . . case . .';
+		align-items: center;
+		margin: 2rem 0 1rem;
 	}
-	.flow li {
+	.src {
+		grid-area: src;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.src-label {
+		font-size: var(--sl-text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--sl-color-gray-3);
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem;
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.25rem 0.65rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		background: var(--sl-color-black);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-2);
+		white-space: nowrap;
+		animation: glow var(--cycle) ease-in-out infinite;
+		animation-delay: var(--d);
+	}
+	.chip b {
+		color: var(--os-green);
+	}
+	.sv {
+		grid-area: sv;
+	}
+	.cv {
+		grid-area: cv;
+	}
+	.you {
+		grid-area: you;
+	}
+	.e1 {
+		grid-area: e1;
+	}
+	.ai {
+		grid-area: ai;
+	}
+	.e2 {
+		grid-area: e2;
+	}
+	.os {
+		grid-area: os;
+	}
+	.e3 {
+		grid-area: e3;
+	}
+	.elster {
+		grid-area: elster;
+	}
+
+	.node {
 		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		gap: 0.4rem;
-		padding: 1.25rem 0.9rem;
+		gap: 0.35rem;
+		height: 100%;
+		padding: 1.1rem 0.85rem;
 		border: 1px solid var(--sl-color-gray-5);
 		border-radius: 0.9rem;
 		background: var(--sl-color-black);
+		animation: glow var(--cycle) ease-in-out infinite;
+		animation-delay: var(--d);
 	}
-	.flow li:not(:last-child)::after {
-		content: '→';
-		position: absolute;
-		right: -1.35rem;
-		top: 50%;
-		transform: translateY(-50%);
-		color: var(--sl-color-gray-3);
-		font-size: 1.1rem;
-	}
-	.flow li.hl {
-		border-color: var(--sl-color-accent);
-		box-shadow: 0 0 0 3px var(--sl-color-accent-low);
+	.node.hl {
+		border-color: rgb(var(--os-green-rgb) / 0.55);
 	}
 	.ic {
 		display: grid;
 		place-items: center;
-		width: 3rem;
-		height: 3rem;
+		width: 2.6rem;
+		height: 2.6rem;
 		border-radius: 50%;
 		background: var(--sl-color-accent-low);
-		color: var(--sl-color-accent-high);
+		color: var(--os-green);
+	}
+	.node strong {
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
 	}
 	.tx {
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-		line-height: 1.4;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+		line-height: 1.45;
 	}
-	@media (max-width: 50rem) {
-		.flow {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
+	.send {
+		margin-top: 0.15rem;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: rgb(var(--os-green-rgb) / 0.14);
+		color: var(--os-green);
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+	}
+
+	.case {
+		grid-area: case;
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		justify-self: center;
+		padding: 0.45rem 0.8rem;
+		border: 1px dashed var(--sl-color-gray-4);
+		border-radius: 0.65rem;
+		color: var(--os-green);
+		animation: glow var(--cycle) ease-in-out infinite;
+		animation-delay: var(--d);
+	}
+	.case span {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.3;
+	}
+	.case strong {
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-xs);
+	}
+	.case small {
+		color: var(--sl-color-gray-3);
+		font-size: 0.7rem;
+	}
+
+	/* Edges: a line, a label and a travelling pulse. */
+	.edge {
+		position: relative;
+		display: block;
+		justify-self: stretch;
+		align-self: stretch;
+	}
+	.edge::before {
+		content: '';
+		position: absolute;
+		background: var(--sl-color-gray-5);
+	}
+	.edge i {
+		position: absolute;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--os-green);
+		box-shadow: 0 0 0.6rem 0.15rem rgb(var(--os-green-rgb) / 0.55);
+		opacity: 0;
+		animation-duration: var(--cycle);
+		animation-iteration-count: infinite;
+		animation-timing-function: ease-in-out;
+		animation-delay: var(--d);
+	}
+	.edge em {
+		position: absolute;
+		font-style: normal;
+		font-size: 0.68rem;
+		color: var(--sl-color-gray-3);
+		white-space: nowrap;
+	}
+	.h::before {
+		left: 0.2rem;
+		right: 0.2rem;
+		top: 50%;
+		height: 1px;
+	}
+	.h::after {
+		content: '';
+		position: absolute;
+		right: 0.15rem;
+		top: calc(50% - 0.25rem);
+		border: 0.25rem solid transparent;
+		border-left-color: var(--sl-color-gray-4);
+		border-right: 0;
+	}
+	.h i {
+		top: calc(50% - 0.25rem);
+		animation-name: across;
+	}
+	.h em {
+		left: 50%;
+		top: calc(50% - 1.35rem);
+		transform: translateX(-50%);
+	}
+	.v {
+		height: 1.6rem;
+	}
+	.v::before {
+		top: 0;
+		bottom: 0;
+		left: calc(50% - 0.5px);
+		width: 1px;
+	}
+	.v i {
+		left: calc(50% - 0.25rem);
+		animation-name: down;
+	}
+	@keyframes across {
+		0% {
+			left: 0;
+			opacity: 0;
 		}
-		.flow li:not(:last-child)::after {
-			content: '↓';
-			right: 50%;
+		3% {
+			opacity: 1;
+		}
+		14% {
+			left: calc(100% - 0.5rem);
+			opacity: 1;
+		}
+		17%,
+		100% {
+			left: calc(100% - 0.5rem);
+			opacity: 0;
+		}
+	}
+	@keyframes down {
+		0% {
+			top: 0;
+			opacity: 0;
+		}
+		2% {
+			opacity: 1;
+		}
+		8% {
+			top: calc(100% - 0.5rem);
+			opacity: 1;
+		}
+		10%,
+		100% {
+			top: calc(100% - 0.5rem);
+			opacity: 0;
+		}
+	}
+	@keyframes glow {
+		0%,
+		100% {
+			box-shadow: none;
+		}
+		4% {
+			box-shadow:
+				0 0 0 1px rgb(var(--os-green-rgb) / 0.7),
+				0 0 1.4rem -0.2rem rgb(var(--os-green-rgb) / 0.45);
+		}
+		16% {
+			box-shadow: none;
+		}
+	}
+
+	/* Phones and narrow screens: one column, edges run downwards. */
+	@media (max-width: 50rem) {
+		.graph {
+			grid-template-columns: 1fr;
+			grid-template-areas: 'you' 'e1' 'ai' 'e2' 'src' 'sv' 'os' 'cv' 'case' 'e3' 'elster';
+			max-width: 24rem;
+			margin-inline: auto;
+		}
+		.h {
+			height: 2.6rem;
+		}
+		.h::before {
+			left: calc(50% - 0.5px);
+			right: auto;
+			top: 0.2rem;
+			bottom: 0.2rem;
+			width: 1px;
+			height: auto;
+		}
+		.h::after {
+			right: auto;
+			left: calc(50% - 0.25rem);
 			top: auto;
-			bottom: -1.45rem;
-			transform: translateX(50%);
+			bottom: 0.1rem;
+			border: 0.25rem solid transparent;
+			border-top-color: var(--sl-color-gray-4);
+			border-bottom: 0;
+		}
+		.h i {
+			top: 0;
+			left: calc(50% - 0.25rem);
+			animation-name: down;
+		}
+		.h em {
+			left: calc(50% + 0.75rem);
+			top: 50%;
+			transform: translateY(-50%);
+		}
+		.src {
+			padding-top: 0.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.node,
+		.chip,
+		.case,
+		.edge i {
+			animation: none;
 		}
 	}
 </style>

@@ -40,6 +40,14 @@ const de = {
 		['ELSTER', 'du trägst die exakten Werte ein und schickst selbst ab'],
 	],
 	flowAria: 'So entsteht eine Erklärung',
+	graph: {
+		sources: ['14 Steuergesetze', 'BMF-Handbücher', 'ELSTER-Feldregeln'],
+		sourcesLabel: 'amtliche Quellen',
+		case: 'Dein Fall, lokal',
+		caseNote: 'jede Angabe mit Quelle',
+		edges: ['Belege', 'Tool-Aufrufe', 'exakte Eingaben'],
+		send: 'du schickst ab',
+	},
 	features: {
 		exact: ['Auf den Cent wie ELSTER', 'Eine deterministische Engine für 2025 und 2026 übernimmt jede Rechnung. Bei einer echten, komplexen Erklärung (Gehalt und freiberufliche Einkünfte, zwei Arbeitswege, ein Umzug, ein Studium, Unterhalt an Eltern im Ausland) stimmte sie Zeile für Zeile mit ELSTER überein, bis auf den Cent der Erstattung.'],
 		exactStat: 'Abweichung zu ELSTER',
@@ -117,6 +125,14 @@ const en: typeof de = {
 		['ELSTER', 'you enter the exact field values and press send yourself'],
 	],
 	flowAria: 'How a return flows',
+	graph: {
+		sources: ['14 tax laws', 'BMF handbooks', 'ELSTER field rules'],
+		sourcesLabel: 'official sources',
+		case: 'Your case, local',
+		caseNote: 'every fact with its source',
+		edges: ['documents', 'tool calls', 'exact entries'],
+		send: 'you press send',
+	},
 	features: {
 		exact: ['Matches ELSTER to the cent', 'A deterministic engine for 2025 and 2026 does every calculation. On a real, complex return (salary and freelance income, two commutes, a move, a degree, support for parents abroad) it matched ELSTER line by line, down to the refund in cents.'],
 		exactStat: 'difference to ELSTER',

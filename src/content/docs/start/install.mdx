@@ -37,18 +37,23 @@ Klappt der Doppelklick nicht: **Settings → Extensions → Advanced settings �
    | macOS (Intel) | `opensteuer-darwin-amd64` |
    | Linux | `opensteuer-linux-amd64` |
 
-   Für ARM gibt es jeweils `-arm64`.
+2. **Windows: Doppelklick auf die Datei.** OpenSteuer installiert sich und verbindet sich mit allen gefundenen Assistenten: Claude Desktop, Claude Code, VS Code (Copilot), Cursor, Codex, Gemini CLI, Antigravity und Windsurf. Bestehende Einstellungen bleiben erhalten und werden vorher gesichert.
 
-2. Leg sie an einen festen Ort, z. B. `C:\Tools\opensteuer.exe` oder `~/bin/opensteuer`.
+   Zeigt Windows *„Der Computer wurde durch Windows geschützt“*: **Weitere Informationen → Trotzdem ausführen**.
 
-3. Nur macOS und Linux:
+3. **macOS und Linux:** im Terminal einmal
 
    ```bash
-   chmod +x ~/bin/opensteuer
-   xattr -d com.apple.quarantine ~/bin/opensteuer   # nur macOS
+   chmod +x opensteuer-*
+   xattr -d com.apple.quarantine opensteuer-*   # nur macOS
+   ./opensteuer-* setup
    ```
 
+4. Assistenten neu starten und sagen: *„Hilf mir bei meiner Steuererklärung 2025.“*
+
 </Steps>
+
+Nutzt du einen anderen Assistenten, steht die Einrichtung unter [Assistent verbinden](/start/connect/).
 
 </TabItem>
 <TabItem label="Quellcode" icon="seti:go">
@@ -63,7 +68,5 @@ go build -o bin/opensteuer ./cmd/opensteuer
 
 </TabItem>
 </Tabs>
-
-<Aside type="tip">Trag im Assistenten immer den **vollständigen Pfad** zur Datei ein.</Aside>
 
 Rechnung, Fall, Fragen, Fristen und ELSTER-Eingaben funktionieren sofort. Für die Nachschlage-Tools siehe [Amtliche Quellen](/concepts/sources/).
