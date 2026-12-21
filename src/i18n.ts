@@ -9,7 +9,7 @@ export function langOf(locals: App.Locals): Lang {
 export const base = (lang: Lang) => (lang === 'en' ? '/en' : '');
 
 const de = {
-	pill: 'Open Source · lokal · du schickst selbst ab',
+	pill: 'Open Source',
 	h1a: 'Deine Steuererklärung,',
 	h1b: 'von Anfang bis Ende.',
 	lead: 'Von deinen Belegen bis zu den exakten Eingaben für ELSTER. Dein KI-Assistent liest deine Unterlagen, OpenSteuer prüft die amtlichen Richtlinien, zitiert das Gesetz und rechnet jeden Euro exakt. Abschicken tust du selbst, deine Daten bleiben auf deinem Rechner.',
@@ -94,7 +94,7 @@ const de = {
 };
 
 const en: typeof de = {
-	pill: 'Open source · local-first · you press send',
+	pill: 'Open source',
 	h1a: 'Your German tax return,',
 	h1b: 'end to end.',
 	lead: 'From your documents to the exact ELSTER entries. Your AI assistant reads your documents; OpenSteuer checks the official guidelines, cites the law and computes every euro. You file it yourself, and your data stays on your machine.',
