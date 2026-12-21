@@ -37,7 +37,7 @@ const de = {
 		['Du', 'beantwortest ein paar Fragen und teilst deine Belege'],
 		['Dein KI-Assistent', 'fragt, erklärt und hält jede Angabe mit Quelle fest'],
 		['OpenSteuer', 'rechnet jede Zahl exakt, zitiert das Gesetz, speichert den Fall auf deinem Rechner'],
-		['ELSTER', 'du trägst die exakten Werte ein und schickst selbst ab'],
+		['ELSTER', 'OpenSteuer trägt alles in dein Mein-ELSTER-Formular ein, du prüfst und schickst selbst ab'],
 	],
 	flowAria: 'So entsteht eine Erklärung',
 	graph: {
@@ -122,7 +122,7 @@ const en: typeof de = {
 		['You', 'answer a few questions, share your documents'],
 		['Your AI assistant', 'asks, explains, records each fact with its source'],
 		['OpenSteuer', 'computes every number exactly, cites the law, keeps the case on your computer'],
-		['ELSTER', 'you enter the exact field values and press send yourself'],
+		['ELSTER', 'OpenSteuer enters everything into your Mein ELSTER form, you check and press send'],
 	],
 	flowAria: 'How a return flows',
 	graph: {
