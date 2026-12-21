@@ -1,16 +1,19 @@
 {
-  "name": "opensteuer-docs",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@astrojs/starlight": "^0.43.3",
-    "@lobehub/icons-static-svg": "^1.107.0",
-    "astro": "^7.5.2",
-    "simple-icons": "^16.41.0"
-  }
+    "name":  "opensteuer-docs",
+    "type":  "module",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "astro dev",
+                    "build":  "astro build",
+                    "preview":  "astro preview"
+                },
+    "dependencies":  {
+                         "@astrojs/starlight":  "^0.43.3",
+                         "@lobehub/icons-static-svg":  "^1.107.0",
+                         "astro":  "^7.5.2",
+                         "simple-icons":  "^16.41.0"
+                     },
+    "engines":  {
+                    "node":  "\u003e=22.23.4"
+                }
 }
