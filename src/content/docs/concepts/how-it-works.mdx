@@ -1,0 +1,45 @@
+---
+title: Das Modell fragt, die Engine rechnet
+description: Warum OpenSteuer die Arbeit zwischen KI-Assistent und einer deterministischen Steuer-Engine aufteilt.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flow from '../../../components/Flow.astro';
+
+Sprachmodelle sind gut im Gespräch und schwach darin, jedes Mal exakt zu sein. Eine Steuererklärung braucht beides. OpenSteuer gibt jeden Teil an die Seite, die ihn am besten kann.
+
+<Flow />
+
+## Eine Regel: Das Modell rechnet nie
+
+Jede Zahl kommt aus einem Tool-Aufruf. Der Assistent soll:
+
+1. Fakten festhalten, keine Schlüsse, jeweils mit Quelle;
+2. Beträge so eintragen, wie sie bezahlt wurden, ohne selbst Prozente, Höchstbeträge oder Pauschalen anzuwenden;
+3. regelabhängige Eingaben in den amtlichen Quellen nachschlagen;
+4. die Rechtsgrundlage nennen, die das Tool liefert.
+
+## Die Bausteine
+
+| Baustein | Aufgabe |
+| --- | --- |
+| **Engine** | Regeln 2025 und 2026, reiner Code ohne Ein-/Ausgabe, etwa 3 µs pro Rechnung. [Umfang](/reference/coverage/) |
+| **Fall** | Jede Angabe mit Wert, Quelle und Status, lokal gespeichert. [Mehr](/concepts/case-file/) |
+| **Fragen** | Nur was das Ergebnis noch ändert oder den Fall noch nicht bereit macht. |
+| **Gegenlesen** | Vor der Abgabe bestätigst du jeden wichtigen Wert einmal. |
+| **Fristen** | Abgabe und Einspruch exakt nach der AO. |
+| **ELSTER-Plan** | Exakte Eingaben nach ELSTER-Kennzahlen, geprüft gegen die amtlichen Feldregeln. |
+| **Quellen** | Steuergesetze, ELSTER-Regeln, BMF-Handbücher. [Mehr](/concepts/sources/) |
+
+## Gegen ELSTER geprüft
+
+Die Ergebnisse werden mit der Berechnung von ELSTER verglichen. Jede so gefundene Regel ist ein Test, zum Beispiel:
+
+- Einbehaltene Lohnsteuer wird **aufgerundet** angerechnet.
+- Der **Soli auf die Abgeltungsteuer** fällt auch unter der Freigrenze an.
+- **Unterhalt** für mehrere Personen eines Haushalts wird je Person gerechnet.
+- Die **Ländergruppe** kommt aus der amtlichen BMF-Tabelle.
+
+<Aside title="ELSTER hat das letzte Wort">
+  Darum enthält der ELSTER-Plan die Erstattung, die ELSTER zeigen muss. Weicht sie ab, ist eine Eingabe falsch, und du findest sie vor dem Absenden.
+</Aside>

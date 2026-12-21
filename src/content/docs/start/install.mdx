@@ -1,0 +1,69 @@
+---
+title: Installieren
+description: OpenSteuer als Claude-Desktop-Erweiterung oder als einzelne Programmdatei für jeden MCP-Host installieren.
+---
+
+import CopyPrompt from '../../../components/CopyPrompt.astro';
+import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
+
+Ein kleines Programm ohne Laufzeitumgebung, Konto oder API-Schlüssel. Läuft auf **Windows, macOS und Linux**.
+
+<CopyPrompt prompt="install" />
+
+<Tabs syncKey="install">
+<TabItem label="Claude" icon="star">
+
+<Steps>
+
+1. Lade `opensteuer-<version>.mcpb` aus dem [neuesten Release](https://github.com/opensteuer/opensteuer-mcp/releases/latest).
+2. Doppelklick auf die Datei. Claude Desktop fragt, ob es die Erweiterung installieren soll.
+3. Fertig. Programm und amtliche Quellen sind enthalten.
+
+</Steps>
+
+Klappt der Doppelklick nicht: **Settings → Extensions → Advanced settings → Install Extension…**
+
+</TabItem>
+<TabItem label="Datei" icon="download">
+
+<Steps>
+
+1. Lade die Datei für dein System aus dem [neuesten Release](https://github.com/opensteuer/opensteuer-mcp/releases/latest):
+
+   | System | Datei |
+   | --- | --- |
+   | Windows | `opensteuer-windows-amd64.exe` |
+   | macOS (Apple Silicon) | `opensteuer-darwin-arm64` |
+   | macOS (Intel) | `opensteuer-darwin-amd64` |
+   | Linux | `opensteuer-linux-amd64` |
+
+   Für ARM gibt es jeweils `-arm64`.
+
+2. Leg sie an einen festen Ort, z. B. `C:\Tools\opensteuer.exe` oder `~/bin/opensteuer`.
+
+3. Nur macOS und Linux:
+
+   ```bash
+   chmod +x ~/bin/opensteuer
+   xattr -d com.apple.quarantine ~/bin/opensteuer   # nur macOS
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Quellcode" icon="seti:go">
+
+Mit [Go 1.26](https://go.dev/dl/) oder neuer, ohne weitere Abhängigkeiten:
+
+```bash
+git clone https://github.com/opensteuer/opensteuer-mcp
+cd opensteuer-mcp
+go build -o bin/opensteuer ./cmd/opensteuer
+```
+
+</TabItem>
+</Tabs>
+
+<Aside type="tip">Trag im Assistenten immer den **vollständigen Pfad** zur Datei ein.</Aside>
+
+Rechnung, Fall, Fragen, Fristen und ELSTER-Eingaben funktionieren sofort. Für die Nachschlage-Tools siehe [Amtliche Quellen](/concepts/sources/).

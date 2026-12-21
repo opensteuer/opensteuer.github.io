@@ -1,0 +1,29 @@
+---
+title: Your case file
+description: Every fact of your return with its value, source and status, stored on your computer.
+---
+
+import { Badge, Aside } from '@astrojs/starlight/components';
+
+A case is everything OpenSteuer knows about one return: one JSON file at `~/.opensteuer/cases/<case>.json`, readable only by you.
+
+## Status and source
+
+| Status | Meaning | Case ready |
+| --- | --- | --- |
+| <Badge text="verified" variant="success" /> | from a document, source required | yes |
+| <Badge text="user_stated" variant="note" /> | you said so | yes |
+| <Badge text="estimated" variant="caution" /> | an estimate, e.g. from last year | once confirmed |
+| <Badge text="placeholder" variant="danger" /> | unknown for now | no |
+
+A guess can't be stored as `verified`, and `verified` without a source is rejected.
+
+## All or nothing
+
+Every update is checked before writing. A typo, a negative amount or 400 commuting days rejects the whole update, listing every bad field. Writes are atomic.
+
+## Read-back
+
+Before filing you confirm names, dates and key amounts once. If one of them changes later, the case is no longer ready until you confirm again.
+
+<Aside type="tip">Set `OPENSTEUER_HOME` to store cases elsewhere, e.g. on an encrypted drive.</Aside>

@@ -1,0 +1,193 @@
+---
+title: Assistent verbinden
+description: OpenSteuer mit Claude, Copilot, Codex, Gemini, Cursor, Windsurf, Zed, JetBrains oder jedem MCP-Host verbinden.
+---
+
+import CopyPrompt from '../../../components/CopyPrompt.astro';
+import { Aside } from '@astrojs/starlight/components';
+import ClientGrid from '../../../components/ClientGrid.astro';
+
+Alle Assistenten sprechen dasselbe Protokoll (MCP), OpenSteuer funktioniert also überall gleich: Programm starten, Argument `mcp`. Ersetze `/pfad/zu/opensteuer` durch den vollständigen Pfad aus [Installieren](/start/install/).
+
+<CopyPrompt prompt="install" />
+
+<ClientGrid tabs>
+<div slot="claude-desktop">
+
+Am einfachsten mit der [Erweiterung](/start/install/). Für die Programmdatei: **Settings → Developer → Edit Config**, dann:
+
+```json title="claude_desktop_config.json"
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+Claude Desktop neu starten.
+
+</div>
+<div slot="claude-code">
+
+```bash
+claude mcp add -s user opensteuer -- /pfad/zu/opensteuer mcp
+```
+
+`-s user` macht es in jedem Ordner verfügbar. Prüfen mit `claude mcp list`.
+
+</div>
+<div slot="vs-code">
+
+Für GitHub Copilot Chat in VS Code:
+
+```bash
+code --add-mcp '{"name":"opensteuer","command":"/pfad/zu/opensteuer","args":["mcp"]}'
+```
+
+Oder über **MCP: Open User Configuration** in der Befehlspalette:
+
+```json title="mcp.json"
+{
+  "servers": {
+    "opensteuer": { "type": "stdio", "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+Dann im Copilot Chat den **Agent**-Modus wählen.
+
+</div>
+<div slot="copilot-cli">
+
+```bash
+copilot mcp add opensteuer -- /pfad/zu/opensteuer mcp
+```
+
+</div>
+<div slot="cursor">
+
+**Settings → MCP → Add new MCP server**, oder direkt:
+
+```json title="~/.cursor/mcp.json"
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+</div>
+<div slot="codex">
+
+Gilt für Codex CLI, die Codex-App und die IDE-Erweiterung, sie teilen sich die Konfiguration:
+
+```bash
+codex mcp add opensteuer -- /pfad/zu/opensteuer mcp
+```
+
+</div>
+<div slot="chatgpt">
+
+ChatGPT selbst verbindet sich nur mit Servern im Internet, nicht mit einem Programm auf deinem Rechner. Nutze dafür **Codex**, den Agenten von OpenAI, mit demselben ChatGPT-Konto:
+
+```bash
+codex mcp add opensteuer -- /pfad/zu/opensteuer mcp
+```
+
+</div>
+<div slot="gemini-cli">
+
+```bash
+gemini mcp add -s user opensteuer /pfad/zu/opensteuer mcp
+```
+
+Prüfen mit `gemini mcp list`.
+
+</div>
+<div slot="antigravity">
+
+**Plugins → Installed → MCP Servers → Copy Config File Path** öffnet die Konfiguration:
+
+```json title="~/.gemini/config/mcp_config.json"
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+</div>
+<div slot="windsurf">
+
+Windsurf heißt heute Devin Desktop. Am schnellsten mit der Devin CLI:
+
+```bash
+devin mcp add -s user opensteuer -- /pfad/zu/opensteuer mcp
+```
+
+Oder in Devin Desktop unter **Customize → MCPs** die Konfiguration öffnen.
+
+</div>
+<div slot="zed">
+
+**Settings → AI → MCP Servers → Add Server → Add Local Server**, oder in der Settings-Datei:
+
+```json title="settings.json"
+{
+  "context_servers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+</div>
+<div slot="jetbrains">
+
+Im AI Assistant: **Settings → Tools → AI Assistant → Model Context Protocol (MCP) → Add**, als JSON:
+
+```json
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+Hast du OpenSteuer schon in Claude Desktop, übernimmt **Import from Claude** die Einstellung.
+
+</div>
+<div slot="cline">
+
+Im Cline-Panel **MCP Servers → Configure MCP Servers**, dann:
+
+```json title="cline_mcp_settings.json"
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+</div>
+<div slot="any-mcp-host">
+
+OpenSteuer spricht MCP über stdio. Die meisten Hosts verstehen:
+
+```json
+{
+  "mcpServers": {
+    "opensteuer": { "command": "/pfad/zu/opensteuer", "args": ["mcp"] }
+  }
+}
+```
+
+</div>
+</ClientGrid>
+
+<Aside type="caution" title="Windows-Pfade in JSON">
+  Backslashes verdoppeln: `"C:\\Tools\\opensteuer.exe"`, oder Schrägstriche nutzen: `"C:/Tools/opensteuer.exe"`.
+</Aside>
+
+## Testen
+
+Neuen Chat öffnen und fragen: *„Wie hoch ist meine Erstattung bei 50.000 € brutto und 8.000 € Lohnsteuer in 2025?“* Der Assistent ruft `calculate` auf und zeigt jede Zeile mit Gesetz.

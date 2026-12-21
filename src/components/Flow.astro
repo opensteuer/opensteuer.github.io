@@ -1,0 +1,86 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import { langOf, t } from '../i18n';
+
+const s = t(langOf(Astro.locals));
+const icons = ['person', 'chat', 'engine', 'form'] as const;
+const steps = s.flow.map(([title, text], i) => ({ icon: icons[i], title, text }));
+---
+
+<ol class="flow not-content" aria-label={s.flowAria}>
+	{
+		steps.map((s, i) => (
+			<li class={i === 2 ? 'hl' : ''}>
+				<span class="ic">
+					<BrandIcon name={s.icon} size="1.6rem" color={false} />
+				</span>
+				<strong>{s.title}</strong>
+				<span class="tx">{s.text}</span>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.flow {
+		list-style: none;
+		padding: 0;
+		margin: 2rem 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.75rem;
+		counter-reset: step;
+	}
+	.flow li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 0.4rem;
+		padding: 1.25rem 0.9rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.9rem;
+		background: var(--sl-color-black);
+	}
+	.flow li:not(:last-child)::after {
+		content: '→';
+		position: absolute;
+		right: -1.35rem;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--sl-color-gray-3);
+		font-size: 1.1rem;
+	}
+	.flow li.hl {
+		border-color: var(--sl-color-accent);
+		box-shadow: 0 0 0 3px var(--sl-color-accent-low);
+	}
+	.ic {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.tx {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.4;
+	}
+	@media (max-width: 50rem) {
+		.flow {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+		.flow li:not(:last-child)::after {
+			content: '↓';
+			right: 50%;
+			top: auto;
+			bottom: -1.45rem;
+			transform: translateX(50%);
+		}
+	}
+</style>

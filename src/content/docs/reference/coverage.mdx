@@ -1,0 +1,34 @@
+---
+title: Was die Engine abdeckt
+description: Einkünfte, Abzüge und Situationen, die OpenSteuer exakt rechnet, und was noch fehlt.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Einkommensteuer für **unbeschränkt Steuerpflichtige**, Jahre **2025 und 2026**, Einzel- und Zusammenveranlagung.
+
+## Abgedeckt
+
+| Bereich | Details |
+| --- | --- |
+| **Arbeitslohn** | Brutto, Lohnsteuer, Soli, Kirchensteuer, steuerfreie Fahrtkostenerstattung |
+| **Werbungskosten** | Fahrten (mehrere Arbeitsstätten, das Günstigere aus Pauschale und Ticket), Homeoffice, Arbeitsmittel, Fortbildung, Umzug, Gebühren, Telefon, Reisen; Vergleich mit dem Pauschbetrag |
+| **Weitere Einkünfte** | Gewinn aus selbständiger Arbeit, private Veräußerungen, gelegentliche Leistungen |
+| **Lohnersatz** | ALG I, Elterngeld, Krankengeld, Kurzarbeitergeld, Mutterschaftsgeld, DBA-freie Einkünfte (Progressionsvorbehalt) |
+| **Vorsorge** | Rente, Basis-Kranken- und Pflegeversicherung, Arbeitslosen- und sonstige Versicherungen mit Höchstbeträgen |
+| **Sonderausgaben** | gezahlte Kirchensteuer, Spenden, Kinderbetreuung, Schulgeld |
+| **Unterhalt** | Angehörige im In- und Ausland (§ 33a), je Person, Ländergruppe aus der BMF-Tabelle, eigene Einkünfte und Renten |
+| **Familie** | Splitting, Kindergeld oder Freibeträge (automatisch), Alleinerziehende (§ 24b), auswärtige Ausbildung |
+| **Kapital** | Abgeltungsteuer oder persönlicher Steuersatz, Sparer-Pauschbetrag, ausländische Quellensteuer |
+| **Haushalt** | haushaltsnahe Dienstleistungen und Handwerker (§ 35a) |
+| **Außergewöhnliche Belastungen** | Krankheit, Pflege (§ 33), Behinderung (§ 33b), Pflege-Pauschbetrag |
+
+## Noch nicht abgedeckt
+
+- **Vermietung** (Anlage V)
+- **Eigene Renten** (Anlage R)
+- **Vollständige Einnahmenüberschussrechnung**: der Gewinn wird als eine Zahl übernommen
+- **Einzelveranlagung** von Ehepaaren und **beschränkt Steuerpflichtige**
+- Jahre vor 2025
+
+<Aside type="caution">Betrifft dich etwas davon, ist die Schätzung unvollständig. Für diese Teile zählt die Berechnung von ELSTER oder ein Steuerberater.</Aside>

@@ -1,0 +1,29 @@
+---
+title: What if?
+description: Compare scenarios before you decide, each computed exactly and ranked by refund.
+---
+
+`what_if` runs your return and up to 20 variations of it, ranked by refund.
+
+## Just ask
+
+- *“What if I had 80 home-office days instead of 40?”*
+- *“Should I buy the new laptop this year or next?”*
+- *“What changes if I leave the church?”*
+- *“What does a 500 € donation actually save me?”*
+
+## Underneath
+
+Each scenario is a small change (a [JSON merge patch](https://www.rfc-editor.org/rfc/rfc7396)) on your return:
+
+```json
+{
+  "base": { "year": 2025, "employment": { "gross": 52000, "withheld_lohnsteuer": 7400 }, "home_office_days": 40 },
+  "scenarios": [
+    { "name": "80 home-office days", "patch": { "home_office_days": 80 } },
+    { "name": "plus a 500 € donation", "patch": { "special_expenses": { "donations": 500 } } }
+  ]
+}
+```
+
+Every scenario goes through the same engine and checks. Your case stays unchanged.

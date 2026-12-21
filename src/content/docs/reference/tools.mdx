@@ -1,0 +1,34 @@
+---
+title: Tools
+description: Die elf MCP-Tools, die OpenSteuer deinem Assistenten gibt.
+---
+
+Dein Assistent wählt das passende Tool selbst. Die Liste hilft, seine Arbeit nachzuvollziehen.
+
+## Dein Fall
+
+| Tool | Aufgabe |
+| --- | --- |
+| `case_open` | Fall für ein Jahr öffnen oder anlegen (`new` oder `amend`), optional aus dem Vorjahr |
+| `case_update` | Angaben mit Status und Quelle speichern, alles oder nichts |
+| `next_questions` | die nächsten Fragen, die das Ergebnis noch ändern |
+| `case_status` | Erstattung, offene Punkte, Schätzungen, Belege, Gegenlesen |
+| `elster_fill_plan` | exakte Eingaben für Mein ELSTER, Vergleichswerte, erwartete Erstattung |
+
+## Rechnen
+
+| Tool | Aufgabe |
+| --- | --- |
+| `calculate` | vollständige Berechnung 2025 oder 2026, jede Zeile mit Gesetz |
+| `what_if` | bis zu 20 Szenarien, nach Erstattung sortiert. [Anleitung](/guides/what-if/) |
+| `deadline` | Abgabe- oder Einspruchsfrist mit jedem Schritt. [Anleitung](/guides/deadlines/) |
+
+## Quellen
+
+| Tool | Aufgabe |
+| --- | --- |
+| `law` | ein Paragraf, z. B. `estg 33a` oder `ao 153` |
+| `elster_lookup` | ein ELSTER-Feld per Kennzahl (z. B. `E0120108`) oder Felder und Prüfregeln per Stichwort |
+| `handbook` | Suche in den BMF-Handbüchern zur Einkommen- und Lohnsteuer |
+
+Nur `case_open` und `case_update` schreiben, keines nutzt das Netzwerk.

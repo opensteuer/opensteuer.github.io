@@ -1,0 +1,282 @@
+---
+// An agent run, step by step: what OpenSteuer actually does with the assistant. Example figures are the engine's real
+// output for this example (2025); personal data is blurred.
+import { Icon } from '@astrojs/starlight/components';
+import { langOf, t } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const r = t(lang).run;
+const n = (de: string, en: string) => (lang === 'en' ? en : de);
+const steps = [
+	{
+		tool: 'read',
+		title: r.read,
+		rows: [
+			[r.readRows[0][0], 'Max Mustermann', true],
+			[r.readRows[1][0], '12 345 678 901', true],
+			[r.readRows[2][0], n('52.000,00 €', '52,000.00 €'), false],
+			[r.readRows[3][0], n('7.400,00 €', '7,400.00 €'), false],
+		],
+	},
+	{ tool: 'handbook', title: r.handbook, note: 'LStH 2025 · R 9.10 Aufwendungen für Wege zwischen Wohnung und erster Tätigkeitsstätte' },
+	{ tool: 'law', title: r.law, note: r.lawNote },
+	{
+		tool: 'calculate',
+		title: r.calc,
+		rows: [
+			[r.calcRows[0], '972 €', false],
+			[r.calcRows[1], '240 €', false],
+			[r.calcRows[2], '899 €', false],
+			[r.calcRows[3], n('2.111 €', '2,111 €'), false],
+		],
+	},
+	{ tool: 'elster_fill_plan', title: r.plan, note: r.planNote },
+] as const;
+---
+
+<figure class="run not-content" aria-label={r.aria}>
+	<div class="bar">
+		<span class="dots"><i></i><i></i><i></i></span>
+		<span class="name">{r.title}</span>
+		<span class="local"><Icon name="laptop" size="0.9rem" /> {r.local}</span>
+	</div>
+	<ol>
+		{
+			steps.map((s) => (
+				<li class="step">
+					<span class="state">
+						<span class="spin" />
+						<Icon name="approve-check" size="0.95rem" class="ok" />
+					</span>
+					<div class="body">
+						<div class="head">
+							<strong>{s.title}</strong>
+							<code>{s.tool}</code>
+						</div>
+						{'note' in s && <p class="note">{s.note}</p>}
+						{'rows' in s && (
+							<dl>
+								{s.rows.map(([k, v, blur]) => (
+									<>
+										<dt>{k}</dt>
+										<dd class:list={{ blur }}>{v}</dd>
+									</>
+								))}
+							</dl>
+						)}
+					</div>
+				</li>
+			))
+		}
+		<li class="step done">
+			<span class="state">
+				<span class="spin" />
+				<Icon name="approve-check-circle" size="1.05rem" class="ok" />
+			</span>
+			<div class="body">
+				<div class="head">
+					<strong>{r.ready}</strong>
+					<span class="refund">{r.refund}</span>
+				</div>
+				<p class="note">{r.send[0]}<b>{r.send[1]}</b>{r.send[2]}</p>
+			</div>
+		</li>
+	</ol>
+</figure>
+
+<script>
+	const run = document.querySelector<HTMLElement>('figure.run');
+	if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const steps = [...run.querySelectorAll<HTMLElement>('.step')];
+		run.classList.add('animate');
+		let i = 0;
+		const tick = () => {
+			if (i < steps.length) {
+				steps[i].classList.add('active');
+				const prev = steps[i - 1];
+				if (prev) prev.classList.replace('active', 'shown');
+				i++;
+				setTimeout(tick, i === steps.length ? 1400 : 1500);
+			} else {
+				steps[i - 1].classList.replace('active', 'shown');
+				setTimeout(() => {
+					steps.forEach((s) => s.classList.remove('shown', 'active'));
+					i = 0;
+					setTimeout(tick, 500);
+				}, 4500);
+			}
+		};
+		setTimeout(tick, 400);
+	}
+</script>
+
+<style>
+	.run {
+		margin: 0 auto;
+		max-width: 31rem;
+		line-height: 1.45;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.9rem;
+		background: var(--sl-color-black);
+		box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 0.5);
+		font-size: 0.8125rem;
+		overflow: hidden;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.6rem 0.9rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-gray-6);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.dots {
+		display: flex;
+		gap: 0.35rem;
+	}
+	.dots i {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--sl-color-gray-4);
+	}
+	.name {
+		font-family: var(--__sl-font-mono);
+	}
+	.local {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		color: var(--os-green);
+	}
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0.35rem 0.85rem 0.6rem;
+	}
+	.step {
+		display: flex;
+		gap: 0.75rem;
+		padding: 0.45rem 0;
+		margin: 0;
+	}
+	.step + .step {
+		border-top: 1px dashed var(--sl-color-gray-5);
+	}
+	.state {
+		position: relative;
+		flex-shrink: 0;
+		width: 1.1rem;
+		height: 1.1rem;
+		margin-top: 0.15rem;
+		display: grid;
+		place-items: center;
+	}
+	.state > * {
+		grid-area: 1 / 1;
+	}
+	.state :global(.ok) {
+		color: var(--os-green);
+	}
+	.spin {
+		display: none;
+		width: 0.85rem;
+		height: 0.85rem;
+		border: 2px solid var(--sl-color-gray-5);
+		border-top-color: var(--os-green);
+		border-radius: 50%;
+		animation: spin 0.8s linear infinite;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	.body {
+		flex: 1;
+		min-width: 0;
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+	.head strong {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.head code {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		background: none;
+		padding: 0;
+	}
+	.note {
+		margin: 0.2rem 0 0;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+	.note b {
+		color: var(--sl-color-white);
+	}
+	dl {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.05rem 1rem;
+		margin: 0.25rem 0 0;
+		font-size: var(--sl-text-xs);
+	}
+	dt {
+		color: var(--sl-color-gray-3);
+	}
+	dd {
+		margin: 0;
+		text-align: right;
+		color: var(--sl-color-gray-2);
+		font-variant-numeric: tabular-nums;
+	}
+	dl dt:last-of-type,
+	dl dd:last-of-type {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.blur {
+		filter: blur(4px);
+		user-select: none;
+	}
+	.refund {
+		color: var(--os-green);
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Animation: every step is visible but dimmed, then lights up in turn; without JS or with reduced motion all
+	   steps are fully visible. */
+	.animate .step {
+		opacity: 0.35;
+		transition: opacity 0.35s ease;
+	}
+	.animate .step.active,
+	.animate .step.shown {
+		opacity: 1;
+	}
+	.animate .step:not(.active, .shown) :global(.ok) {
+		color: var(--sl-color-gray-4);
+	}
+	.animate .step.active .spin {
+		display: block;
+	}
+	.animate .step.active :global(.ok) {
+		display: none;
+	}
+	@media (max-width: 30rem) {
+		.head code {
+			display: none;
+		}
+	}
+</style>

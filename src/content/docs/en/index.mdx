@@ -1,0 +1,52 @@
+---
+title: OpenSteuer
+description: Your German tax return, prepared end to end. An exact tax engine and the official rules for your AI assistant. Local, open source, and you press send.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  tagline: From your documents to the exact ELSTER entries.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import Flow from '../../../components/Flow.astro';
+import Features from '../../../components/Features.astro';
+import ClientGrid from '../../../components/ClientGrid.astro';
+import Never from '../../../components/Never.astro';
+
+<p class="kicker">The problem</p>
+
+## AI is great at asking. Tax needs exact numbers.
+
+An AI assistant can walk you through a German tax return, but it recalls rules from memory and does the maths in its head. A wrong lump sum or an outdated limit costs you money. OpenSteuer splits the job: **the model asks and explains, OpenSteuer computes and proves.**
+
+<Flow />
+
+<p class="kicker">What you get</p>
+
+## Every number can be checked
+
+<Features />
+
+<p class="kicker">Set up in two minutes</p>
+
+## Use the assistant you already have
+
+OpenSteuer is an [MCP](https://modelcontextprotocol.io) server: one small program, with no runtime, account or API key.
+
+<ClientGrid />
+
+<p class="kicker">What it never does</p>
+
+## You stay in control
+
+<Never />
+
+<div class="cta not-content">
+  <h2>Ready for your return?</h2>
+  <p>Install it, connect your assistant and say: <em>“Help me prepare my 2025 tax return.”</em></p>
+  <div>
+    <LinkButton href="/en/start/install/" icon="right-arrow">Get started</LinkButton>
+    <LinkButton href="/en/concepts/how-it-works/" variant="minimal">How it works</LinkButton>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+---
+title: OpenSteuer
+description: Deine Steuererklärung, von Anfang bis Ende vorbereitet. Eine exakte Steuer-Engine und die amtlichen Regeln für deinen KI-Assistenten. Lokal, quelloffen, und du schickst selbst ab.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  tagline: Von deinen Belegen bis zu den exakten ELSTER-Eingaben.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import Flow from '../../components/Flow.astro';
+import Features from '../../components/Features.astro';
+import ClientGrid from '../../components/ClientGrid.astro';
+import Never from '../../components/Never.astro';
+
+<p class="kicker">Das Problem</p>
+
+## KI kann gut fragen. Steuern brauchen exakte Zahlen.
+
+Ein KI-Assistent kann dich durch die Steuererklärung führen, aber er erinnert Regeln aus dem Gedächtnis und rechnet im Kopf. Ein falscher Pauschbetrag oder ein veralteter Höchstbetrag kostet dich Geld. OpenSteuer teilt die Arbeit: **das Modell fragt und erklärt, OpenSteuer rechnet und belegt.**
+
+<Flow />
+
+<p class="kicker">Was du bekommst</p>
+
+## Jede Zahl ist nachprüfbar
+
+<Features />
+
+<p class="kicker">In zwei Minuten eingerichtet</p>
+
+## Nutze den Assistenten, den du schon hast
+
+OpenSteuer ist ein [MCP](https://modelcontextprotocol.io)-Server: ein kleines Programm, ohne Laufzeitumgebung, Konto oder API-Schlüssel.
+
+<ClientGrid />
+
+<p class="kicker">Was es nie tut</p>
+
+## Du behältst die Kontrolle
+
+<Never />
+
+<div class="cta not-content">
+  <h2>Bereit für deine Erklärung?</h2>
+  <p>Installieren, Assistent verbinden und sagen: <em>„Hilf mir bei meiner Steuererklärung 2025.“</em></p>
+  <div>
+    <LinkButton href="/start/install/" icon="right-arrow">Loslegen</LinkButton>
+    <LinkButton href="/concepts/how-it-works/" variant="minimal">So funktioniert es</LinkButton>
+  </div>
+</div>

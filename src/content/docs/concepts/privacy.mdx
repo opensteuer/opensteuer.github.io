@@ -1,0 +1,31 @@
+---
+title: Datenschutz und Sicherheit
+description: Was OpenSteuer mit deinen Daten tun kann und was nicht, und wie es sicher scheitert.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Steuerdaten gehören zu deinen persönlichsten Daten. Darum ist alles offen, und die Grenzen sind im Code durchgesetzt.
+
+## Deine Daten
+
+- **Bleiben auf deinem Rechner.** Kein Server, kein Konto, keine Telemetrie. Fälle liegen in `~/.opensteuer`, nur für dich lesbar.
+- **Dein Assistent sieht, was du ihm gibst.** Das Gespräch läuft beim Anbieter deines Assistenten (z. B. Anthropic, GitHub oder OpenAI) nach dessen Bedingungen.
+- **Kein Netzwerk.** Kein OpenSteuer-Tool baut eine Verbindung auf.
+
+## Was es nie kann
+
+- **Abschicken.** Kein Tool meldet sich bei ELSTER an oder übermittelt etwas.
+- **Deine Dateien lesen.** Nur der Quellordner und der Fallordner sind erreichbar.
+- **Außerhalb schreiben.** Nur die Fall-Tools schreiben, und nur in den Fallordner.
+
+## Sicher gebaut
+
+- Strikt typisierte Eingaben; Tippfehler, negative oder unsinnige Werte werden mit jedem Feld abgelehnt.
+- Ein Fehler enthält nie eine Erstattung, jedes Ergebnis ist als Schätzung markiert.
+- Höchstens 8 parallele Aufrufe mit je 15 Sekunden Zeitlimit, Nachrichten über 4 MB werden abgelehnt.
+- Gefuzzt mit Millionen Zufallseingaben, CI auf Windows, macOS und Linux.
+
+<Aside type="caution" title="Keine Steuerberatung">
+  OpenSteuer rechnet exakt, was du angibst, und zeigt die Quellen. Bei komplexen Fällen hilft ein Steuerberater oder Lohnsteuerhilfeverein.
+</Aside>

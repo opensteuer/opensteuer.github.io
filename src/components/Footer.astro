@@ -1,0 +1,106 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { langOf, t, base, REPO, SITE_REPO } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const f = t(lang).footer;
+const href = (h: string) => (h === 'site' ? SITE_REPO : h.startsWith('repo') ? REPO + h.slice(4) : base(lang) + h);
+const cols = f.cols.map(([title, links]) => ({ title, links: (links as string[][]).map(([l, h]) => [l, href(h)]) }));
+---
+
+<Default><slot /></Default>
+
+<footer class="site-footer not-content">
+	<div class="brand">
+		<a href={`${base(lang)}/`} class="name">Open<span>Steuer</span></a>
+		<p>{f.tagline}</p>
+		<a class="gh" href={REPO} aria-label={lang === 'en' ? 'OpenSteuer on GitHub' : 'OpenSteuer auf GitHub'}><Icon name="github" size="1.25rem" /> <span>opensteuer/opensteuer-mcp</span></a>
+	</div>
+	{
+		cols.map((c) => (
+			<nav aria-label={c.title}>
+				<h2>{c.title}</h2>
+				<ul>
+					{c.links.map(([label, h]) => (
+						<li>
+							<a href={h}>{label}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		))
+	}
+	<p class="legal">{f.legal}</p>
+</footer>
+
+<style>
+	.site-footer {
+		display: grid;
+		grid-template-columns: 2fr repeat(3, 1fr);
+		gap: 2rem;
+		margin-top: 3rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+	}
+	.brand p {
+		color: var(--sl-color-gray-3);
+		margin: 0.6rem 0 0.9rem;
+		max-width: 22rem;
+	}
+	.name {
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	.name span {
+		color: var(--os-green);
+	}
+	.gh {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.gh:hover,
+	nav a:hover {
+		color: var(--sl-color-accent-high);
+	}
+	h2 {
+		font-size: var(--sl-text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--sl-color-gray-3);
+		margin: 0 0 0.6rem;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+	nav a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.legal {
+		grid-column: 1 / -1;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+		margin: 0;
+		padding-bottom: 1rem;
+	}
+	@media (max-width: 50rem) {
+		.site-footer {
+			grid-template-columns: 1fr 1fr;
+		}
+		.brand {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

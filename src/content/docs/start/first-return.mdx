@@ -1,0 +1,41 @@
+---
+title: Deine erste Erklärung
+description: Von „Hilf mir bei der Steuer“ bis zu den exakten ELSTER-Eingaben, Schritt für Schritt.
+---
+
+import CopyPrompt from '../../../components/CopyPrompt.astro';
+import { Steps, Badge, Aside } from '@astrojs/starlight/components';
+
+## Das brauchst du
+
+- Deine **Lohnsteuerbescheinigung** (vom Arbeitgeber oder in Mein ELSTER unter *Belegabruf*)
+- Deinen **Mein-ELSTER-Zugang**. Die Registrierung dauert etwa eine Woche per Post.
+- Belege für selbst bezahlte Arbeitsmittel, dazu Arbeitstage und Homeoffice-Tage
+
+Mehr musst du nicht vorbereiten. OpenSteuer fragt nur, was das Ergebnis ändert, und sagt dir, welcher Beleg die Antwort hat.
+
+<CopyPrompt prompt="return" />
+
+## Schritt für Schritt
+
+<Steps>
+
+1. **Starten.** Sag deinem Assistenten: *„Hilf mir bei meiner Steuererklärung 2025.“* Er öffnet deinen Fall (`case_open`).
+
+2. **Belege teilen.** Lade deine Lohnsteuerbescheinigung hoch oder nenne die Zahlen. Jede Angabe wird mit Quelle und Status gespeichert:
+
+   <Badge text="verified" variant="success" /> aus einem Beleg <Badge text="user_stated" variant="note" /> von dir genannt <Badge text="estimated" variant="caution" /> zu bestätigen <Badge text="placeholder" variant="danger" /> Fall nicht bereit
+
+3. **Fragen beantworten.** `next_questions` liefert die wenigen offenen Punkte, die deine Erstattung noch ändern, das Wichtigste zuerst.
+
+4. **Stand prüfen.** Frag jederzeit *„Wo stehe ich?“*. `case_status` zeigt Erstattung, offene Punkte und aufzubewahrende Belege.
+
+5. **Gegenlesen.** Vor der Abgabe liest dir der Assistent jeden Namen, jedes Datum und jeden wichtigen Betrag einmal vor. Änderst du danach etwas, musst du erneut bestätigen.
+
+6. **Eingaben holen.** `elster_fill_plan` liefert die exakten Eingaben für Mein ELSTER (Kennzahl, Zeile, Wert), die Arbeitgeberwerte zum **Vergleichen** und die Erstattung, die ELSTER anzeigen muss.
+
+7. **Selbst abschicken.** Werte in Mein ELSTER eintragen, Berechnung vergleichen, absenden. Weicht ELSTER ab, frag deinen Assistenten nach dem Grund.
+
+</Steps>
+
+<Aside>Deine Erklärung ist eine rechtliche Erklärung von dir. OpenSteuer bereitet sie exakt vor, abschicken tust du.</Aside>

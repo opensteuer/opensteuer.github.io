@@ -1,0 +1,177 @@
+---
+// Assistant picker. Without `tabs`: tiles linking to the connect page. With `tabs`: the tiles switch between the
+// setup panels passed as named slots (one per client id); the choice is kept in the URL hash.
+import BrandIcon from './BrandIcon.astro';
+import { langOf, t, base } from '../i18n';
+
+interface Props {
+	tabs?: boolean;
+}
+const lang = langOf(Astro.locals);
+const c = t(lang).clients;
+const de = lang === 'de';
+const clients = [
+	{ id: 'claude-desktop', icon: 'claude', name: 'Claude Desktop', note: c.desktop },
+	{ id: 'claude-code', icon: 'claude', name: 'Claude Code', note: c.terminal },
+	{ id: 'vs-code', icon: 'vscode', name: 'VS Code', note: 'GitHub Copilot Chat' },
+	{ id: 'copilot-cli', icon: 'copilot', name: 'Copilot CLI', note: c.terminal },
+	{ id: 'cursor', icon: 'cursor', name: 'Cursor', note: c.editor },
+	{ id: 'codex', icon: 'codex', name: 'Codex', note: 'OpenAI · CLI, App, IDE' },
+	{ id: 'chatgpt', icon: 'openai', name: 'ChatGPT', note: de ? 'über Codex' : 'via Codex' },
+	{ id: 'gemini-cli', icon: 'gemini', name: 'Gemini CLI', note: c.terminal },
+	{ id: 'antigravity', icon: 'antigravity', name: 'Antigravity', note: 'Google · App, IDE' },
+	{ id: 'windsurf', icon: 'windsurf', name: 'Windsurf', note: 'Devin Desktop' },
+	{ id: 'zed', icon: 'zed', name: 'Zed', note: c.editor },
+	{ id: 'jetbrains', icon: 'jetbrains', name: 'JetBrains', note: 'AI Assistant' },
+	{ id: 'cline', icon: 'cline', name: 'Cline', note: de ? 'VS-Code-Erweiterung' : 'VS Code extension' },
+	{ id: 'any-mcp-host', icon: 'mcp', name: c.anyHost, note: c.config },
+] as const;
+const { tabs = false } = Astro.props;
+const panels = tabs ? await Promise.all(clients.map((x) => Astro.slots.render(x.id))) : [];
+---
+
+{
+	tabs ? (
+		<os-clients class="not-content">
+			<div class="clients" role="tablist" aria-label="MCP host">
+				{clients.map((x, i) => (
+					<button type="button" class="client" role="tab" id={`tab-${x.id}`} data-id={x.id} aria-controls={`panel-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+						<BrandIcon name={x.icon} size="1.5rem" />
+						<span>
+							<strong>{x.name}</strong>
+							<small>{x.note}</small>
+						</span>
+					</button>
+				))}
+			</div>
+			{clients.map((x, i) => (
+				<div class="panel sl-markdown-content" role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} hidden={i !== 0} set:html={panels[i]} />
+			))}
+		</os-clients>
+	) : (
+		<div class="clients compact not-content">
+			{clients.map((x) => (
+				<a class="client" href={`${base(lang)}/start/connect/#${x.id}`}>
+					<BrandIcon name={x.icon} size="1.25rem" />
+					<span>
+						<strong>{x.name}</strong>
+					</span>
+				</a>
+			))}
+		</div>
+	)
+}
+
+<script>
+	class Clients extends HTMLElement {
+		connectedCallback() {
+			const tabs = [...this.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+			const select = (id: string, focus = false, push = true) => {
+				const tab = tabs.find((t) => t.dataset.id === id);
+				if (!tab) return;
+				for (const t of tabs) {
+					const on = t === tab;
+					t.setAttribute('aria-selected', String(on));
+					t.tabIndex = on ? 0 : -1;
+					const panel = this.querySelector<HTMLElement>(`#panel-${t.dataset.id}`);
+					if (panel) panel.hidden = !on;
+				}
+				if (focus) tab.focus();
+				if (push) history.replaceState(null, '', `#${id}`);
+			};
+			tabs.forEach((t, i) => {
+				t.addEventListener('click', () => select(t.dataset.id!));
+				t.addEventListener('keydown', (e) => {
+					const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+					if (!d) return;
+					e.preventDefault();
+					select(tabs[(i + d + tabs.length) % tabs.length].dataset.id!, true);
+				});
+			});
+			const fromHash = () => select(location.hash.slice(1), false, false);
+			fromHash();
+			window.addEventListener('hashchange', fromHash);
+		}
+	}
+	customElements.define('os-clients', Clients);
+</script>
+
+<style>
+	.clients {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+		gap: 0.6rem;
+		margin-block: 1.25rem;
+	}
+	.client {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.65rem;
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		font: inherit;
+		text-align: start;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			border-color 0.15s,
+			background-color 0.15s;
+	}
+	.client:hover {
+		border-color: var(--sl-color-gray-4);
+	}
+	.client[aria-selected='true'] {
+		border-color: var(--os-green);
+		background: var(--sl-color-accent-low);
+	}
+	.client:focus-visible {
+		outline: 2px solid var(--os-green);
+		outline-offset: 2px;
+	}
+	.client span {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		line-height: 1.3;
+	}
+	.client strong {
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	.client small {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+	.panel {
+		padding: 0.25rem 0 0;
+	}
+	.panel :global(> * + *),
+	.panel :global(.expressive-code + *) {
+		margin-top: 1rem;
+	}
+	.panel :global(.expressive-code) {
+		margin-block: 1rem;
+	}
+	.compact {
+		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+		gap: 0.5rem;
+	}
+	.compact .client {
+		padding: 0.55rem 0.75rem;
+		gap: 0.6rem;
+	}
+	@media (max-width: 30rem) {
+		.clients {
+			grid-template-columns: 1fr 1fr;
+		}
+		[role='tab'] small {
+			display: none;
+		}
+		[role='tab'] {
+			padding: 0.55rem 0.7rem;
+		}
+	}
+</style>

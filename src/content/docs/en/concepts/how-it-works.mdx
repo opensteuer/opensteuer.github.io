@@ -1,0 +1,45 @@
+---
+title: The model asks, the engine computes
+description: Why OpenSteuer splits the work between your AI assistant and a deterministic tax engine.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flow from '../../../../components/Flow.astro';
+
+Language models are great at conversation and poor at being exact every time. A tax return needs both. OpenSteuer gives each part to the side that does it best.
+
+<Flow />
+
+## One rule: the model never computes
+
+Every number comes from a tool call. The assistant is told to:
+
+1. record facts, not conclusions, each with its source;
+2. enter amounts as paid, never applying percentages, caps or lump sums itself;
+3. look up rule-dependent inputs in the official sources;
+4. cite the legal reference the tool returns.
+
+## The parts
+
+| Part | Job |
+| --- | --- |
+| **Engine** | 2025 and 2026 rules, pure code with no I/O, about 3 µs per calculation. [Coverage](/en/reference/coverage/) |
+| **Case** | Every fact with value, source and status, stored locally. [More](/en/concepts/case-file/) |
+| **Questions** | Only what still changes the result or keeps the case from being ready. |
+| **Read-back** | Before filing you confirm each key value once. |
+| **Deadlines** | Filing and objection, exactly per the AO. |
+| **ELSTER plan** | Exact entries keyed by ELSTER field numbers, checked against the official field rules. |
+| **Sources** | Tax laws, ELSTER rules, BMF handbooks. [More](/en/concepts/sources/) |
+
+## Checked against ELSTER
+
+Results are compared with ELSTER's own calculation. Every rule found that way becomes a test, for example:
+
+- Withheld Lohnsteuer is credited **rounded up**.
+- The **Soli on the flat tax** applies even below the exemption limit.
+- **Support** for several people in one household is computed per person.
+- The **country group** comes from the official BMF table.
+
+<Aside title="ELSTER has the final word">
+  That's why the ELSTER plan includes the refund ELSTER must show. If it differs, an entry is wrong, and you find it before sending.
+</Aside>

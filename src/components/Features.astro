@@ -1,0 +1,151 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { langOf, t } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const f = t(lang).features;
+const en = lang === 'en';
+const tiles = [
+	{ big: true, icon: 'approve-check-circle', title: f.exact[0], text: f.exact[1], stat: en ? '0.00 €' : '0,00 €', statLabel: f.exactStat, checks: f.checks },
+	{ icon: 'open-book', title: f.law[0], text: f.law[1], stat: '14', statLabel: f.lawStat },
+	{ icon: 'document', title: f.elster[0], text: f.elster[1], stat: en ? '2,695' : '2.695', statLabel: f.elsterStat },
+	{ icon: 'padlock', title: f.local[0], text: f.local[1], stat: '0', statLabel: f.localStat },
+	{ icon: 'warning', title: f.guess[0], text: f.guess[1] },
+	{ icon: 'clock', title: f.deadline[0], text: f.deadline[1] },
+] as const;
+---
+
+<div class="bento not-content">
+	{
+		tiles.map((t) => (
+			<article class:list={['tile', { big: 'big' in t && t.big }]}>
+				<span class="ic">
+					<Icon name={t.icon} size="1.35rem" />
+				</span>
+				<h3>{t.title}</h3>
+				<p>{t.text}</p>
+				{'checks' in t && (
+					<ul class="checks">
+						{t.checks.map((c) => (
+							<li>
+								<Icon name="approve-check" size="1rem" />
+								{c}
+							</li>
+						))}
+					</ul>
+				)}
+				{'stat' in t && (
+					<div class="stat">
+						<strong>{t.stat}</strong>
+						<span>{t.statLabel}</span>
+					</div>
+				)}
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+		margin: 2rem 0;
+	}
+	@media (min-width: 64rem) {
+		.bento {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.big {
+			grid-column: span 2;
+			grid-row: span 2;
+		}
+	}
+	.tile {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.4rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 1rem;
+		background:
+			var(--sl-color-black);
+		overflow: hidden;
+		transition: border-color 0.2s, transform 0.2s;
+	}
+	.tile:hover {
+		border-color: var(--sl-color-accent);
+		transform: translateY(-2px);
+	}
+	.big {
+		background: radial-gradient(30rem 16rem at 100% 100%, rgb(var(--os-green-rgb) / 0.1), transparent 70%), var(--sl-color-black);
+	}
+	.ic {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 0.7rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	h3 {
+		margin: 0.4rem 0 0;
+		font-size: 1.0625rem;
+		color: var(--sl-color-white);
+	}
+	.big h3 {
+		font-size: 1.375rem;
+	}
+	p {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+	}
+	.big p {
+		font-size: 0.9375rem;
+		max-width: 34rem;
+	}
+	.stat {
+		margin-top: auto;
+		padding-top: 1rem;
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+	}
+	.stat strong {
+		font-size: 1.6rem;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		font-variant-numeric: tabular-nums;
+		color: var(--os-green);
+	}
+	.big .stat strong {
+		font-size: 2.75rem;
+	}
+	.stat span {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.checks {
+		list-style: none;
+		padding: 0;
+		margin: 0.9rem 0 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.checks li {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin: 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.checks :global(svg) {
+		flex-shrink: 0;
+		color: var(--os-green);
+	}
+</style>

@@ -1,0 +1,64 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { langOf, t } from '../i18n';
+
+const icons = ['approve-check-circle', 'warning', 'padlock', 'information'] as const;
+const items = t(langOf(Astro.locals)).never.map(([title, text], i) => ({ icon: icons[i], title, text }));
+---
+
+<div class="never not-content">
+	{
+		items.map((i) => (
+			<div class="item">
+				<span class="ic">
+					<Icon name={i.icon} size="1.25rem" />
+				</span>
+				<div>
+					<strong>{i.title}</strong>
+					<p>{i.text}</p>
+				</div>
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.never {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+	.item {
+		display: flex;
+		gap: 1rem;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 1rem;
+		background: var(--sl-color-black);
+	}
+	.ic {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 50%;
+		background: rgb(var(--os-green-rgb) / 0.12);
+		color: var(--os-green);
+	}
+	strong {
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0.3rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+	}
+	@media (min-width: 40rem) {
+		.never {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

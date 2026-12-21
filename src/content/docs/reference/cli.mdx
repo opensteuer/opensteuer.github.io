@@ -1,0 +1,47 @@
+---
+title: Kommandozeile
+description: OpenSteuer ohne Assistent nutzen, und welche Einstellungen es liest.
+---
+
+OpenSteuer ist auch ein normales Kommandozeilen-Programm, praktisch zum Nachrechnen.
+
+```bash
+opensteuer mcp                        # MCP-Server über stdio (startet dein Assistent)
+opensteuer calc erklaerung.json       # Berechnung mit Gesetz in jeder Zeile
+opensteuer calc erklaerung.json --json
+opensteuer law estg 33a               # einen Paragrafen lesen
+opensteuer version
+```
+
+## Beispiel
+
+```json title="erklaerung.json"
+{
+  "year": 2025,
+  "employment": { "gross": 52000, "withheld_lohnsteuer": 7400 },
+  "commutes": [{ "days": 180, "km": 18 }],
+  "home_office_days": 40,
+  "work_expenses": [{ "category": "equipment", "label": "Laptop", "amount": 899 }],
+  "insurance": {
+    "pension_employee": 4836, "pension_employer": 4836,
+    "health_with_sick_pay": 4290, "care": 936, "unemployment": 676
+  }
+}
+```
+
+```text title="opensteuer calc erklaerung.json (gekürzt)"
+Distance allowance                                     972.00  [§ 9 Abs. 1 Satz 3 Nr. 4 EStG]  180 days x 18 km
+Home office day allowance                              240.00  [§ 4 Abs. 5 Satz 1 Nr. 6c EStG]  40 days x 6 EUR
+Work expenses: equipment                               899.00  [§ 9 Abs. 1 EStG]
+Work expenses deducted (Werbungskosten)              -2111.00  [§ 9a Satz 1 Nr. 1a EStG]  actual costs
+Taxable income (zu versteuerndes Einkommen)          39963.00  [§ 2 Abs. 5 EStG]
+Income tax by tariff                                  7309.00  [§ 32a, § 32b EStG]  basic tariff
+Refund (negative = back payment)                        91.00
+```
+
+## Einstellungen
+
+| Variable | Standard | Zweck |
+| --- | --- | --- |
+| `OPENSTEUER_HOME` | `~/.opensteuer` | Ort der Fälle (in `cases/`) |
+| `OPENSTEUER_GROUNDING` | Ordner `grounding` neben der Programmdatei | die [amtlichen Quellen](/concepts/sources/) |

@@ -1,0 +1,149 @@
+---
+import { LinkButton, Icon } from '@astrojs/starlight/components';
+import BrandIcon from './BrandIcon.astro';
+import AgentRun from './AgentRun.astro';
+import { langOf, t, base, REPO } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const s = t(lang);
+---
+
+<div class="os-hero">
+	<div class="glow" aria-hidden="true"></div>
+	<div class="copy">
+		<a class="pill" href={REPO}>
+			<Icon name="github" size="0.95rem" />
+			{s.pill}
+		</a>
+		<h1 id="_top" data-page-title>{s.h1a} <span>{s.h1b}</span></h1>
+		<p class="lead">{s.lead}</p>
+		<div class="actions">
+			<LinkButton href={`${base(lang)}/start/install/`} icon="right-arrow">{s.start}</LinkButton>
+			<LinkButton href={REPO} variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>
+		</div>
+		<div class="works">
+			<span class="label">{s.worksWith}</span>
+			<span><BrandIcon name="claude" size="1.15rem" /> Claude</span>
+			<span><BrandIcon name="copilot" size="1.15rem" /> GitHub Copilot</span>
+			<span><BrandIcon name="codex" size="1.15rem" /> Codex</span>
+			<span><BrandIcon name="gemini" size="1.15rem" /> Gemini</span>
+			<span><BrandIcon name="cursor" size="1.15rem" /> Cursor</span>
+			<span><BrandIcon name="mcp" size="1.15rem" /> {s.anyHost}</span>
+		</div>
+	</div>
+	<div class="demo">
+		<AgentRun />
+	</div>
+</div>
+
+<style>
+	.demo {
+		min-width: 0;
+	}
+	@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.demo {
+			transform: perspective(1400px) rotateY(-5deg) rotateX(2deg);
+			transition: transform 0.5s ease;
+		}
+		.demo:hover {
+			transform: none;
+		}
+	}
+	.copy {
+		min-width: 0;
+	}
+	.os-hero {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 3rem;
+		align-items: center;
+		padding: 2rem 0 1.5rem;
+		isolation: isolate;
+	}
+	@media (min-width: 64rem) {
+		.os-hero {
+			grid-template-columns: 1fr 1fr;
+			gap: 4rem;
+			padding: 3rem 0 1.5rem;
+		}
+		.glow {
+			display: block;
+		}
+	}
+	.glow {
+		display: none;
+		position: absolute;
+		inset: -6rem 0 auto;
+		height: 36rem;
+		z-index: -1;
+		background: radial-gradient(36rem 20rem at 70% 40%, rgb(var(--os-green-rgb) / 0.09), transparent 70%);
+	}
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.3rem 0.85rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		text-decoration: none;
+	}
+	.pill:hover {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-gray-4);
+	}
+	h1 {
+		margin: 1rem 0 0;
+		font-size: clamp(2rem, 3.4vw, 3rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	h1 span {
+		color: var(--os-green);
+	}
+	.lead {
+		margin: 1rem 0 0;
+		max-width: 34rem;
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+	}
+	.de {
+		margin: 0.6rem 0 0;
+		max-width: 34rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+	.works {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem 1.25rem;
+		margin-top: 1.75rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.works span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.works .label {
+		width: 100%;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		font-weight: 600;
+	}
+</style>

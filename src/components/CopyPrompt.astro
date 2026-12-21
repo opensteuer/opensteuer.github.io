@@ -1,0 +1,163 @@
+---
+// A card with a ready-made prompt and a copy button, so users can hand the task to their AI assistant.
+import { Icon } from '@astrojs/starlight/components';
+import { langOf } from '../i18n';
+import { prompts, copyStrings } from '../prompts';
+
+interface Props {
+	prompt: keyof typeof prompts;
+}
+const lang = langOf(Astro.locals);
+const s = copyStrings[lang];
+const text = prompts[Astro.props.prompt][lang];
+---
+
+<os-copy-prompt class="card not-content">
+	<div class="top">
+		<span class="ic"><Icon name="rocket" size="1.15rem" /></span>
+		<div class="txt">
+			<strong>{s.title}</strong>
+			<span>{s.text}</span>
+		</div>
+		<button type="button" class="copy" data-copied={s.done}>
+			<Icon name="document" size="1rem" class="i-copy" />
+			<Icon name="approve-check" size="1rem" class="i-done" />
+			<span class="label">{s.copy}</span>
+		</button>
+	</div>
+	<details>
+		<summary>{s.show}</summary>
+		<pre>{text}</pre>
+	</details>
+</os-copy-prompt>
+
+<script>
+	class CopyPrompt extends HTMLElement {
+		connectedCallback() {
+			const btn = this.querySelector<HTMLButtonElement>('button.copy')!;
+			const label = btn.querySelector('.label')!;
+			const text = this.querySelector('pre')!.textContent ?? '';
+			const idle = label.textContent;
+			btn.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(text);
+				} catch {
+					const ta = Object.assign(document.createElement('textarea'), { value: text });
+					document.body.append(ta);
+					ta.select();
+					document.execCommand('copy');
+					ta.remove();
+				}
+				btn.classList.add('done');
+				label.textContent = btn.dataset.copied ?? '';
+				setTimeout(() => {
+					btn.classList.remove('done');
+					label.textContent = idle;
+				}, 1800);
+			});
+		}
+	}
+	customElements.define('os-copy-prompt', CopyPrompt);
+</script>
+
+<style>
+	.card {
+		display: block;
+		margin-block: 1.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: linear-gradient(135deg, rgb(var(--os-green-rgb) / 0.08), transparent 60%), var(--sl-color-black);
+		overflow: hidden;
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.9rem 1rem;
+		flex-wrap: wrap;
+	}
+	.ic {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.6rem;
+		background: rgb(var(--os-green-rgb) / 0.14);
+		color: var(--os-green);
+		flex-shrink: 0;
+	}
+	.txt {
+		flex: 1 1 14rem;
+		display: flex;
+		flex-direction: column;
+		line-height: 1.4;
+	}
+	.txt strong {
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+	}
+	.txt span {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+	.copy {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.5rem 0.9rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--os-green);
+		color: var(--sl-color-text-invert);
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		cursor: pointer;
+		transition: filter 0.15s;
+	}
+	.copy:hover {
+		filter: brightness(1.08);
+	}
+	.copy:focus-visible {
+		outline: 2px solid var(--os-green);
+		outline-offset: 2px;
+	}
+	.copy :global(.i-done),
+	.copy.done :global(.i-copy) {
+		display: none;
+	}
+	.copy.done :global(.i-done) {
+		display: block;
+	}
+	details {
+		border-top: 1px solid var(--sl-color-gray-5);
+	}
+	summary {
+		padding: 0.5rem 1rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+		cursor: pointer;
+	}
+	summary:hover {
+		color: var(--sl-color-white);
+	}
+	pre {
+		margin: 0;
+		padding: 0 1rem 1rem;
+		max-height: 16rem;
+		overflow: auto;
+		white-space: pre-wrap;
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-xs);
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+		background: none;
+		border: 0;
+	}
+	@media (max-width: 30rem) {
+		.copy {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+</style>

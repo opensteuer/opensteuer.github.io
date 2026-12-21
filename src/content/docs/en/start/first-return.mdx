@@ -1,0 +1,41 @@
+---
+title: Your first return
+description: From “help me with my taxes” to the exact ELSTER entries, step by step.
+---
+
+import CopyPrompt from '../../../../components/CopyPrompt.astro';
+import { Steps, Badge, Aside } from '@astrojs/starlight/components';
+
+## Have these ready
+
+- Your **Lohnsteuerbescheinigung** (from your employer, or in Mein ELSTER under *Belegabruf*)
+- Your **Mein ELSTER login**. Registration takes about a week by post.
+- Receipts for work items you paid yourself, plus your office and home-office days
+
+That's all. OpenSteuer asks only what changes the result and tells you which document has the answer.
+
+<CopyPrompt prompt="return" />
+
+## Step by step
+
+<Steps>
+
+1. **Start.** Tell your assistant: *“Help me prepare my 2025 tax return.”* It opens your case (`case_open`).
+
+2. **Share documents.** Upload your Lohnsteuerbescheinigung or type the numbers. Each fact is stored with source and status:
+
+   <Badge text="verified" variant="success" /> from a document <Badge text="user_stated" variant="note" /> you said so <Badge text="estimated" variant="caution" /> to confirm <Badge text="placeholder" variant="danger" /> case not ready
+
+3. **Answer questions.** `next_questions` returns the few open points that still change your refund, most important first.
+
+4. **Check progress.** Ask *“Where do I stand?”* any time. `case_status` shows the refund, open points and receipts to keep.
+
+5. **Read back.** Before filing, the assistant reads back every name, date and key amount once. Change anything later and you confirm again.
+
+6. **Get the entries.** `elster_fill_plan` gives the exact Mein ELSTER entries (field number, row, value), the employer values to **compare**, and the refund ELSTER must show.
+
+7. **File it yourself.** Enter the values in Mein ELSTER, compare the calculation, press send. If ELSTER differs, ask your assistant why.
+
+</Steps>
+
+<Aside>Your return is your own legal declaration. OpenSteuer prepares it exactly; you send it.</Aside>

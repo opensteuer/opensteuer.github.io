@@ -1,0 +1,29 @@
+---
+title: Deine Falldatei
+description: Jede Angabe deiner Erklärung mit Wert, Quelle und Status, gespeichert auf deinem Rechner.
+---
+
+import { Badge, Aside } from '@astrojs/starlight/components';
+
+Ein Fall ist alles, was OpenSteuer über eine Erklärung weiß: eine JSON-Datei in `~/.opensteuer/cases/<fall>.json`, nur für dich lesbar.
+
+## Status und Quelle
+
+| Status | Bedeutung | Fall bereit |
+| --- | --- | --- |
+| <Badge text="verified" variant="success" /> | aus einem Beleg, Quelle Pflicht | ja |
+| <Badge text="user_stated" variant="note" /> | von dir genannt | ja |
+| <Badge text="estimated" variant="caution" /> | Schätzung, z. B. aus dem Vorjahr | nach Bestätigung |
+| <Badge text="placeholder" variant="danger" /> | noch unbekannt | nein |
+
+Eine Vermutung kann nicht als `verified` gespeichert werden, und `verified` ohne Quelle wird abgelehnt.
+
+## Alles oder nichts
+
+Jede Änderung wird vor dem Schreiben geprüft. Ein Tippfehler, ein negativer Betrag oder 400 Arbeitstage lehnen die ganze Änderung ab, mit jedem fehlerhaften Feld. Geschrieben wird atomar.
+
+## Gegenlesen
+
+Vor der Abgabe bestätigst du Namen, Daten und wichtige Beträge einmal. Ändert sich danach einer davon, ist der Fall nicht mehr abgabebereit, bis du erneut bestätigst.
+
+<Aside type="tip">Mit `OPENSTEUER_HOME` legst du die Fälle woanders ab, z. B. auf einem verschlüsselten Laufwerk.</Aside>

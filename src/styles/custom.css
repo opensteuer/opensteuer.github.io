@@ -1,0 +1,162 @@
+/* Brand as on opensteuer.github.io: near-black #0f1115, text #e8e8ea, green #4ade80 (light: #16a34a). */
+:root {
+	--os-green: #4ade80;
+	--os-green-rgb: 74 222 128;
+	--sl-color-accent-low: #0f2a1a;
+	--sl-color-accent: #4ade80;
+	--sl-color-accent-high: #bbf7d0;
+	--sl-color-black: #0f1115;
+	--sl-color-white: #f4f4f5;
+	--sl-color-text-invert: #0f1115;
+	/* Type scale as on common docs sites: 16px body, 32px page title, 24px h2, 20px h3. */
+	--sl-text-h1: 2rem;
+	--sl-text-h2: 1.5rem;
+	--sl-text-h3: 1.25rem;
+	--sl-text-h4: 1.0625rem;
+	--sl-text-h5: 1rem;
+	--sl-line-height: 1.65;
+	--sl-content-pad-x: 1.25rem;
+	--sl-content-width: 48rem;
+}
+:root[data-theme='light'] {
+	--os-green: #16a34a;
+	--os-green-rgb: 22 163 74;
+	--sl-color-accent-low: #dcfce7;
+	--sl-color-accent: #16a34a;
+	--sl-color-accent-high: #14532d;
+	--sl-color-black: #ffffff;
+	--sl-color-white: #15171c;
+	--sl-color-text-invert: #ffffff;
+}
+
+body {
+	overflow-x: clip;
+}
+
+/* Brand icons inside headings stay inline (Starlight makes content SVGs block). */
+.sl-markdown-content h2 svg,
+.sl-markdown-content h3 svg {
+	display: inline-block;
+}
+
+/* Calm current-page highlight in the sidebar. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+	background: var(--sl-color-accent-low);
+	color: var(--os-green);
+	font-weight: 600;
+}
+
+/* Primary buttons: green with dark text in dark mode, as accent elsewhere. */
+.sl-link-button.primary {
+	font-weight: 600;
+	background: var(--os-green);
+	border-color: var(--os-green);
+	color: var(--sl-color-text-invert);
+}
+.sl-link-button.primary:hover {
+	filter: brightness(1.08);
+}
+
+/* Splash (home) page */
+:root[data-has-hero] {
+	--sl-content-width: 72rem;
+}
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper h2 {
+	font-size: clamp(1.375rem, 2vw, 1.625rem);
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+[data-has-hero] .sl-markdown-content > p,
+[data-has-hero] .sl-markdown-content > ul {
+	font-size: 1.0625rem;
+	max-width: 44rem;
+	color: var(--sl-color-gray-2);
+}
+[data-has-hero] .sl-markdown-content > p.kicker {
+	margin-top: 4.5rem;
+	margin-bottom: 0;
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--os-green);
+}
+[data-has-hero] .sl-markdown-content > p.kicker + .sl-heading-wrapper {
+	margin-top: 0.4rem;
+}
+
+.cta {
+	margin-top: 5rem;
+	padding: 3rem 2rem;
+	text-align: center;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 1rem;
+	background: radial-gradient(32rem 14rem at 50% 0%, rgb(var(--os-green-rgb) / 0.1), transparent 70%), var(--sl-color-black);
+}
+.cta h2 {
+	margin: 0;
+	font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+	letter-spacing: -0.02em;
+	color: var(--sl-color-white);
+}
+.cta p {
+	margin: 0.6rem auto 1.5rem;
+	color: var(--sl-color-gray-2);
+}
+.cta > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+/* Docs pages: calmer rhythm. */
+.sl-markdown-content :is(h2, h3) {
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 2.25rem;
+}
+.sl-markdown-content p,
+.sl-markdown-content li {
+	color: var(--sl-color-gray-2);
+}
+.sl-markdown-content :is(strong, b) {
+	color: var(--sl-color-white);
+}
+.content-panel h1#_top {
+	letter-spacing: -0.02em;
+}
+/* Previous/next and link cards at body size instead of 24px titles. */
+.pagination-links .link-title {
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+}
+.pagination-links a {
+	padding: 0.75rem 1rem;
+	box-shadow: none;
+}
+.sl-link-card .title {
+	font-size: var(--sl-text-base);
+}
+footer.sl-flex {
+	gap: 1.5rem;
+}
+
+/* Code blocks: copy button always visible, not only on hover. */
+.expressive-code .frame .copy button {
+	opacity: 0.85;
+}
+.expressive-code .frame .copy button:hover {
+	opacity: 1;
+}
+.expressive-code {
+	margin-block: 1rem;
+}
+/* Tips in the brand green instead of purple. */
+.starlight-aside--tip {
+	--sl-color-asides-text-accent: var(--os-green);
+	--sl-color-asides-border: var(--os-green);
+	background-color: var(--sl-color-accent-low);
+}

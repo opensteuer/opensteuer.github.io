@@ -1,0 +1,69 @@
+---
+title: Install
+description: Install OpenSteuer as a Claude Desktop extension or as a single binary for any MCP host.
+---
+
+import CopyPrompt from '../../../../components/CopyPrompt.astro';
+import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
+
+One small program with no runtime, account or API key. Runs on **Windows, macOS and Linux**.
+
+<CopyPrompt prompt="install" />
+
+<Tabs syncKey="install">
+<TabItem label="Claude" icon="star">
+
+<Steps>
+
+1. Download `opensteuer-<version>.mcpb` from the [latest release](https://github.com/opensteuer/opensteuer-mcp/releases/latest).
+2. Double-click it. Claude Desktop asks to install the extension.
+3. Done. The program and the official sources are included.
+
+</Steps>
+
+If the double-click doesn't work: **Settings → Extensions → Advanced settings → Install Extension…**
+
+</TabItem>
+<TabItem label="Binary" icon="download">
+
+<Steps>
+
+1. Download the file for your system from the [latest release](https://github.com/opensteuer/opensteuer-mcp/releases/latest):
+
+   | System | File |
+   | --- | --- |
+   | Windows | `opensteuer-windows-amd64.exe` |
+   | macOS (Apple silicon) | `opensteuer-darwin-arm64` |
+   | macOS (Intel) | `opensteuer-darwin-amd64` |
+   | Linux | `opensteuer-linux-amd64` |
+
+   ARM builds end in `-arm64`.
+
+2. Put it in a fixed place, e.g. `C:\Tools\opensteuer.exe` or `~/bin/opensteuer`.
+
+3. macOS and Linux only:
+
+   ```bash
+   chmod +x ~/bin/opensteuer
+   xattr -d com.apple.quarantine ~/bin/opensteuer   # macOS only
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Source" icon="seti:go">
+
+With [Go 1.26](https://go.dev/dl/) or newer, no other dependencies:
+
+```bash
+git clone https://github.com/opensteuer/opensteuer-mcp
+cd opensteuer-mcp
+go build -o bin/opensteuer ./cmd/opensteuer
+```
+
+</TabItem>
+</Tabs>
+
+<Aside type="tip">Always register the **full path** to the file in your assistant.</Aside>
+
+Calculation, cases, questions, deadlines and ELSTER entries work right away. For the lookup tools, see [Official sources](/en/concepts/sources/).

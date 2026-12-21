@@ -1,0 +1,20 @@
+---
+// Wordmark as on opensteuer.github.io: "Open" in the text colour, "Steuer" in green. No logo.
+import { langOf, base } from '../i18n';
+---
+
+<a href={`${base(langOf(Astro.locals))}/`} class="wordmark" aria-label="OpenSteuer">Open<span>Steuer</span></a>
+
+<style>
+	.wordmark {
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--sl-color-white);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	span {
+		color: var(--os-green);
+	}
+</style>

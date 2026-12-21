@@ -1,0 +1,42 @@
+---
+// DE | EN switch that keeps the current page. German is the root locale, English lives under /en/.
+import { langOf, t } from '../i18n';
+
+const lang = langOf(Astro.locals);
+const path = Astro.url.pathname;
+const dePath = path.replace(/^\/en(\/|$)/, '/');
+const enPath = lang === 'en' ? path : `/en${path}`;
+---
+
+<nav class="lang" aria-label={t(lang).langLabel}>
+	<a href={dePath} lang="de" hreflang="de" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
+	<a href={enPath} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+</nav>
+
+<style>
+	.lang {
+		display: inline-flex;
+		padding: 0.15rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+	}
+	a {
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+		transition:
+			color 0.15s,
+			background-color 0.15s;
+	}
+	a:hover {
+		color: var(--sl-color-white);
+	}
+	a[aria-current] {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+</style>

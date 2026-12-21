@@ -1,0 +1,29 @@
+---
+title: Was wäre, wenn?
+description: Szenarien vergleichen, bevor du entscheidest. Jedes exakt gerechnet und nach Erstattung sortiert.
+---
+
+`what_if` rechnet deine Erklärung und bis zu 20 Varianten davon und sortiert sie nach Erstattung.
+
+## Einfach fragen
+
+- *„Was, wenn ich 80 statt 40 Homeoffice-Tage hatte?“*
+- *„Lohnt sich der neue Laptop dieses oder nächstes Jahr?“*
+- *„Was ändert ein Kirchenaustritt?“*
+- *„Was bringt mir eine Spende von 500 € wirklich?“*
+
+## Was dahinter passiert
+
+Jedes Szenario ist eine kleine Änderung ([JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396)) auf deiner Erklärung:
+
+```json
+{
+  "base": { "year": 2025, "employment": { "gross": 52000, "withheld_lohnsteuer": 7400 }, "home_office_days": 40 },
+  "scenarios": [
+    { "name": "80 Homeoffice-Tage", "patch": { "home_office_days": 80 } },
+    { "name": "plus 500 € Spende", "patch": { "special_expenses": { "donations": 500 } } }
+  ]
+}
+```
+
+Alle Szenarien laufen durch dieselbe Engine und Prüfung. Dein Fall bleibt dabei unverändert.

@@ -1,0 +1,29 @@
+---
+title: Amtliche Quellen
+description: Die Gesetze, ELSTER-Regeln und BMF-Handbücher, aus denen OpenSteuer liest, und wie du sie einrichtest.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+OpenSteuer beantwortet Regelfragen aus den amtlichen Texten, nicht aus dem Gedächtnis eines Modells.
+
+| Tool | Quelle |
+| --- | --- |
+| `law` | 14 Steuergesetze von [gesetze-im-internet.de](https://www.gesetze-im-internet.de): EStG, EStDV, LStDV, AO, SolZG, UStG, StBerG, BKGG, InvStG, AStG, BewG, GewStG, VermBDV, SvEV |
+| `elster_lookup` | ELSTER-Feld- und Plausibilitätsregeln je Formular |
+| `handbook` | Amtliches Einkommensteuer- und Lohnsteuer-Handbuch des BMF |
+
+Die Engine liest daraus auch die **Ländergruppeneinteilung** für Unterhalt ins Ausland: Der Assistent nennt das Land, OpenSteuer schlägt die Gruppe in der amtlichen Tabelle nach.
+
+## Einrichten
+
+Die **Claude-Desktop-Erweiterung** enthält die Quellen bereits. Für die Programmdatei:
+
+<Steps>
+
+1. Erstelle den Quellordner mit den Python-Skripten in [`tools/`](https://github.com/opensteuer/opensteuer-mcp/tree/main/tools): `crawl_handbuch.py` lädt die BMF-Handbücher, `ods2json.py` wandelt die ELSTER-Jahresdokumentation (ERiC) um.
+2. Setze `OPENSTEUER_GROUNDING` auf den Ordner oder leg einen Ordner `grounding` neben die Programmdatei.
+
+</Steps>
+
+<Aside>Ohne Quellen funktioniert alles außer den Nachschlage-Tools. Während der Arbeit lädt kein Tool etwas aus dem Internet.</Aside>

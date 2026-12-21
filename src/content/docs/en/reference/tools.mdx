@@ -1,0 +1,34 @@
+---
+title: Tools
+description: The eleven MCP tools OpenSteuer gives your assistant.
+---
+
+Your assistant picks the right tool itself. This list helps you follow its work.
+
+## Your case
+
+| Tool | Job |
+| --- | --- |
+| `case_open` | open or create the case for a year (`new` or `amend`), optionally from last year |
+| `case_update` | record facts with status and source, all or nothing |
+| `next_questions` | the next questions that still change the result |
+| `case_status` | refund, open points, estimates, receipts, read-back |
+| `elster_fill_plan` | exact Mein ELSTER entries, values to compare, expected refund |
+
+## Calculation
+
+| Tool | Job |
+| --- | --- |
+| `calculate` | full calculation for 2025 or 2026, every line with its law |
+| `what_if` | up to 20 scenarios, ranked by refund. [Guide](/en/guides/what-if/) |
+| `deadline` | filing or objection deadline with every step. [Guide](/en/guides/deadlines/) |
+
+## Sources
+
+| Tool | Job |
+| --- | --- |
+| `law` | a section, e.g. `estg 33a` or `ao 153` |
+| `elster_lookup` | an ELSTER field by number (e.g. `E0120108`), or fields and checks by keyword |
+| `handbook` | search the BMF income tax and wage tax handbooks |
+
+Only `case_open` and `case_update` write; none uses the network.

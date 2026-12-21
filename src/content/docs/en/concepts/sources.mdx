@@ -1,0 +1,29 @@
+---
+title: Official sources
+description: The laws, ELSTER rules and BMF handbooks OpenSteuer reads from, and how to set them up.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+OpenSteuer answers rule questions from the official texts, not from a model's memory.
+
+| Tool | Source |
+| --- | --- |
+| `law` | 14 tax laws from [gesetze-im-internet.de](https://www.gesetze-im-internet.de): EStG, EStDV, LStDV, AO, SolZG, UStG, StBerG, BKGG, InvStG, AStG, BewG, GewStG, VermBDV, SvEV |
+| `elster_lookup` | ELSTER field and plausibility rules per form |
+| `handbook` | The BMF income tax and wage tax handbooks |
+
+The engine also reads the **BMF country groups** for support abroad: the assistant gives the country, OpenSteuer looks up its group in the official table.
+
+## Setup
+
+The **Claude Desktop extension** already includes the sources. For the binary:
+
+<Steps>
+
+1. Build the folder with the Python scripts in [`tools/`](https://github.com/opensteuer/opensteuer-mcp/tree/main/tools): `crawl_handbuch.py` fetches the BMF handbooks, `ods2json.py` converts the ELSTER annual documentation (ERiC).
+2. Set `OPENSTEUER_GROUNDING` to the folder, or put a `grounding` folder next to the binary.
+
+</Steps>
+
+<Aside>Without the sources, everything except the lookup tools works. No tool fetches anything from the internet while you work.</Aside>

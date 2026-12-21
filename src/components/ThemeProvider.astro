@@ -1,0 +1,7 @@
+---
+// Dark by default; light only when the visitor chose it with the toggle (stored under Starlight's key).
+---
+
+<script is:inline>
+	document.documentElement.dataset.theme = localStorage.getItem('starlight-theme') === 'light' ? 'light' : 'dark';
+</script>

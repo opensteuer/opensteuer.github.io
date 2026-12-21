@@ -1,0 +1,31 @@
+---
+title: Privacy and safety
+description: What OpenSteuer can and cannot do with your data, and how it fails safely.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tax data is among your most personal data. So everything is open, and the limits are enforced in code.
+
+## Your data
+
+- **Stays on your computer.** No server, account or telemetry. Cases live in `~/.opensteuer`, readable only by you.
+- **Your assistant sees what you give it.** The conversation runs at your assistant's provider (e.g. Anthropic, GitHub or OpenAI) under their terms.
+- **No network.** No OpenSteuer tool opens a connection.
+
+## What it can never do
+
+- **Submit.** No tool logs in to ELSTER or sends anything.
+- **Read your files.** Only the sources folder and the case folder are reachable.
+- **Write elsewhere.** Only the case tools write, and only into the case folder.
+
+## Built safely
+
+- Strictly typed inputs; typos, negative or absurd values are rejected with every field listed.
+- An error never carries a refund, and every result is marked as an estimate.
+- At most 8 concurrent calls with a 15-second timeout each; messages over 4 MB are rejected.
+- Fuzzed with millions of random inputs, CI on Windows, macOS and Linux.
+
+<Aside type="caution" title="Not tax advice">
+  OpenSteuer computes exactly what you tell it and shows its sources. For complex situations, ask a Steuerberater or a Lohnsteuerhilfeverein.
+</Aside>

@@ -1,0 +1,67 @@
+---
+// Brand marks from simple-icons (CC0), Lobe Icons (MIT), Starlight's built-in icons, and own neutral glyphs.
+// Only third-party marks for "works with"; never the ELSTER logo (its licence forbids use).
+import { siClaude, siGithubcopilot, siCursor, siModelcontextprotocol } from 'simple-icons';
+import { Icon } from '@astrojs/starlight/components';
+import openai from '@lobehub/icons-static-svg/icons/openai.svg?raw';
+import codex from '@lobehub/icons-static-svg/icons/codex-color.svg?raw';
+import windsurf from '@lobehub/icons-static-svg/icons/windsurf.svg?raw';
+import antigravity from '@lobehub/icons-static-svg/icons/antigravity-color.svg?raw';
+import gemini from '@lobehub/icons-static-svg/icons/geminicli-color.svg?raw';
+import cline from '@lobehub/icons-static-svg/icons/cline.svg?raw';
+
+type Name =
+	| 'claude' | 'copilot' | 'cursor' | 'mcp' | 'vscode' | 'zed' | 'jetbrains'
+	| 'openai' | 'codex' | 'windsurf' | 'antigravity' | 'gemini' | 'cline'
+	| 'terminal' | 'form' | 'engine' | 'person' | 'folder' | 'chat';
+interface Props {
+	name: Name;
+	size?: string;
+	color?: boolean;
+}
+const { name, size = '1.5rem', color = true } = Astro.props;
+const brands = { claude: siClaude, copilot: siGithubcopilot, cursor: siCursor, mcp: siModelcontextprotocol } as const;
+const brand = brands[name as keyof typeof brands];
+const fill = brand && color && brand.hex !== '000000' ? `#${brand.hex}` : 'currentColor';
+const lobe = { openai, codex, windsurf, antigravity, gemini, cline } as Record<string, string>;
+const raw = lobe[name]?.replace(/ (width|height)="1em"/g, '').replace(/ style="[^"]*"/, '');
+const starlight = { vscode: ['vscode', '#0098ff', 'Visual Studio Code'], zed: ['zed', undefined, 'Zed'], jetbrains: ['jetbrains', undefined, 'JetBrains'] } as const;
+const sl = starlight[name as keyof typeof starlight];
+---
+
+{
+	brand ? (
+		<svg class="bi" viewBox="0 0 24 24" width={size} height={size} role="img" aria-label={brand.title}>
+			<path d={brand.path} fill={fill} />
+		</svg>
+	) : raw ? (
+		<span class="bi lobe" style={`width:${size};height:${size}`} set:html={raw} />
+	) : sl ? (
+		<Icon name={sl[0]} size={size} color={color ? sl[1] : undefined} label={sl[2]} />
+	) : (
+		<svg class="bi" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			{name === 'terminal' && <><rect x="2.5" y="4" width="19" height="16" rx="2.5" /><path d="M7 9l3 3-3 3M12.5 15h4.5" /></>}
+			{name === 'form' && <><path d="M6 2.5h8.5L19 7v14.5H6z" /><path d="M14 2.5V7h5M9 11h7M9 14.5h7M9 18h4" /></>}
+			{name === 'engine' && <><rect x="4" y="2.5" width="16" height="19" rx="2.5" /><path d="M7.5 6h9v3.5h-9zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01" /></>}
+			{name === 'chat' && <><path d="M4 5.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4.5 4v-4H6a2 2 0 0 1-2-2z" /><path d="M8.5 9.5h7M8.5 12.5h4.5" /></>}
+			{name === 'person' && <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.2-4.2 4.2-6 8-6s6.8 1.8 8 6" /></>}
+			{name === 'folder' && <><path d="M2.5 6.5a2 2 0 0 1 2-2h4.5l2 2.5h8.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" /><path d="M12 11v5M9.5 13.5h5" /></>}
+		</svg>
+	)
+}
+
+<style>
+	.bi {
+		display: inline-block;
+		flex-shrink: 0;
+		vertical-align: -0.2em;
+		margin-inline-end: 0.15em;
+	}
+	.lobe {
+		display: inline-flex;
+	}
+	.lobe :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+</style>
