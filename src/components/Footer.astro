@@ -1,12 +1,12 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { Icon } from '@astrojs/starlight/components';
-import { langOf, t, base, REPO, SITE_REPO } from '../i18n';
+import { langOf, t, base, REPO, SITE_REPO, LAUNCHED } from '../i18n';
 
 const lang = langOf(Astro.locals);
 const f = t(lang).footer;
 const href = (h: string) => (h === 'site' ? SITE_REPO : h.startsWith('repo') ? REPO + h.slice(4) : base(lang) + h);
-const cols = f.cols.map(([title, links]) => ({ title, links: (links as string[][]).map(([l, h]) => [l, href(h)]) }));
+const cols = f.cols.map(([title, links]) => ({ title, links: (links as string[][]).filter(([, h]) => LAUNCHED || !h.startsWith('repo')).map(([l, h]) => [l, href(h)]) }));
 ---
 
 <Default><slot /></Default>
@@ -15,7 +15,7 @@ const cols = f.cols.map(([title, links]) => ({ title, links: (links as string[][
 	<div class="brand">
 		<a href={`${base(lang)}/`} class="name notranslate" translate="no">Open<span>Steuer</span></a>
 		<p>{f.tagline}</p>
-		<a class="gh" href={REPO} aria-label={lang === 'en' ? 'OpenSteuer on GitHub' : 'OpenSteuer auf GitHub'}><Icon name="github" size="1.25rem" /> <span>opensteuer/opensteuer-mcp</span></a>
+		{LAUNCHED && <a class="gh" href={REPO} aria-label={lang === 'en' ? 'OpenSteuer on GitHub' : 'OpenSteuer auf GitHub'}><Icon name="github" size="1.25rem" /> <span>opensteuer/opensteuer-mcp</span></a>}
 	</div>
 	{
 		cols.map((c) => (

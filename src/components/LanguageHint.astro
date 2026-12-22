@@ -1,12 +1,13 @@
 ---
 // On German pages, visitors whose browser isn't set to German get a hint to the English version instead of a
 // machine translation. Hidden by default; shown by script; dismissal is remembered.
-import { langOf } from '../i18n';
+import { langOf, t, LAUNCHED } from '../i18n';
 
 const lang = langOf(Astro.locals);
 const enPath = `/en${Astro.url.pathname}`;
 ---
 
+{!LAUNCHED && <div class="soon">{t(lang).soon.banner}</div>}
 {
 	lang === 'de' && (
 		<div class="lang-hint" hidden lang="en">
@@ -30,6 +31,13 @@ const enPath = `/en${Astro.url.pathname}`;
 </script>
 
 <style>
+	.soon {
+		padding: 0.5rem 1rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		text-align: center;
+	}
 	.lang-hint {
 		display: flex;
 		align-items: center;

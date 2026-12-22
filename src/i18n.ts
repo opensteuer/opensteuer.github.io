@@ -10,6 +10,7 @@ export const base = (lang: Lang) => (lang === 'en' ? '/en' : '');
 
 const de = {
 	pill: 'Open Source',
+	soon: { banner: 'OpenSteuer erscheint in Kürze. Download und Quellcode folgen mit dem ersten Release.', pill: 'Erscheint in Kürze' },
 	h1a: 'Deine Steuererklärung,',
 	h1b: 'von Anfang bis Ende.',
 	lead: 'Von deinen Belegen bis zu den exakten Eingaben für ELSTER. Dein KI-Assistent liest deine Unterlagen, OpenSteuer prüft die amtlichen Richtlinien, zitiert das Gesetz und rechnet jeden Euro exakt. Abschicken tust du selbst, deine Daten bleiben auf deinem Rechner.',
@@ -95,6 +96,7 @@ const de = {
 
 const en: typeof de = {
 	pill: 'Open source',
+	soon: { banner: 'OpenSteuer is coming soon. Downloads and source code follow with the first release.', pill: 'Coming soon' },
 	h1a: 'Your German tax return,',
 	h1b: 'end to end.',
 	lead: 'From your documents to the exact ELSTER entries. Your AI assistant reads your documents; OpenSteuer checks the official guidelines, cites the law and computes every euro. You file it yourself, and your data stays on your machine.',
@@ -181,5 +183,7 @@ const en: typeof de = {
 export const strings = { de, en };
 export const t = (lang: Lang) => strings[lang];
 
+// Until the first release the code repository is private: no links to it, a notice instead.
+export const LAUNCHED = false;
 export const REPO = 'https://github.com/opensteuer/opensteuer-mcp';
 export const SITE_REPO = 'https://github.com/opensteuer/opensteuer.github.io';

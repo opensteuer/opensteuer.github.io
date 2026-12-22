@@ -1,7 +1,7 @@
 ---
 // A card with a ready-made prompt and a copy button, so users can hand the task to their AI assistant.
 import { Icon } from '@astrojs/starlight/components';
-import { langOf } from '../i18n';
+import { langOf, LAUNCHED } from '../i18n';
 import { prompts, copyStrings } from '../prompts';
 
 interface Props {
@@ -10,8 +10,10 @@ interface Props {
 const lang = langOf(Astro.locals);
 const s = copyStrings[lang];
 const text = prompts[Astro.props.prompt][lang];
+const show = LAUNCHED || Astro.props.prompt !== 'install';
 ---
 
+{show && (
 <os-copy-prompt class="card not-content">
 	<div class="top">
 		<span class="ic"><Icon name="rocket" size="1.15rem" /></span>
@@ -30,6 +32,7 @@ const text = prompts[Astro.props.prompt][lang];
 		<pre>{text}</pre>
 	</details>
 </os-copy-prompt>
+)}
 
 <script>
 	class CopyPrompt extends HTMLElement {

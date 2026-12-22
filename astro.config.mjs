@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 const repo = 'https://github.com/opensteuer/opensteuer-mcp';
+const launched = false; // keep in step with LAUNCHED in src/i18n.ts
 const item = (de, en, slug) => ({ label: de, translations: { en }, slug });
 
 export default defineConfig({
@@ -18,7 +19,7 @@ export default defineConfig({
 				en: { label: 'English', lang: 'en' },
 			},
 			favicon: '/favicon.svg',
-			social: [{ icon: 'github', label: 'OpenSteuer auf GitHub', href: repo }],
+			social: launched ? [{ icon: 'github', label: 'OpenSteuer auf GitHub', href: repo }] : [],
 			editLink: { baseUrl: 'https://github.com/opensteuer/opensteuer.github.io/edit/main/' },
 			lastUpdated: true,
 			customCss: ['./src/styles/custom.css'],

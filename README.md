@@ -1,6 +1,6 @@
 # opensteuer.github.io
 
-Website and documentation for [OpenSteuer](https://github.com/opensteuer/opensteuer-mcp), built with [Astro Starlight](https://starlight.astro.build). German at `/`, English at `/en/`.
+Website and documentation for OpenSteuer, built with [Astro Starlight](https://starlight.astro.build). German at `/`, English at `/en/`.
 
 ```bash
 npm install

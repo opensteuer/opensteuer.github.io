@@ -2,7 +2,7 @@
 import { LinkButton, Icon } from '@astrojs/starlight/components';
 import BrandIcon from './BrandIcon.astro';
 import AgentRun from './AgentRun.astro';
-import { langOf, t, base, REPO } from '../i18n';
+import { langOf, t, base, REPO, LAUNCHED } from '../i18n';
 
 const lang = langOf(Astro.locals);
 const s = t(lang);
@@ -11,15 +11,23 @@ const s = t(lang);
 <div class="os-hero">
 	<div class="glow" aria-hidden="true"></div>
 	<div class="copy">
-		<a class="pill" href={REPO}>
-			<Icon name="github" size="0.95rem" />
-			<span class="pill-text">{s.pill}</span>
-		</a>
+		{
+			LAUNCHED ? (
+				<a class="pill" href={REPO}>
+					<Icon name="github" size="0.95rem" />
+					<span class="pill-text">{s.pill}</span>
+				</a>
+			) : (
+				<span class="pill">
+					<span class="pill-text">{s.soon.pill}</span>
+				</span>
+			)
+		}
 		<h1 id="_top" data-page-title>{s.h1a} <span>{s.h1b}</span></h1>
 		<p class="lead">{s.lead}</p>
 		<div class="actions">
 			<LinkButton href={`${base(lang)}/start/install/`} icon="right-arrow">{s.start}</LinkButton>
-			<LinkButton href={REPO} variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>
+			{LAUNCHED && <LinkButton href={REPO} variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>}
 		</div>
 		<div class="works notranslate" translate="no">
 			<span class="label">{s.worksWith}</span>
