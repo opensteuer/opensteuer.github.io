@@ -10,6 +10,18 @@ Sprachmodelle sind gut im Gespräch und schwach darin, jedes Mal exakt zu sein. 
 
 <Flow />
 
+## Wer entscheidet was
+
+Eine Frage entscheidet, wohin jeder Teil einer Erklärung gehört: Gibt es genau eine richtige Antwort oder viele gute?
+
+| Wer | Entscheidet | Zum Beispiel |
+| --- | --- | --- |
+| **Das Modell deines Assistenten** | was Urteilsvermögen braucht | welche Fragen es stellt, was in deinen Unterlagen steht, was eine Meldung von ELSTER bedeutet und was zu ergänzen ist |
+| **OpenSteuer** | was genau eine richtige Antwort hat | jeden Euro der Berechnung, Kennzahlen und Formate von ELSTER, Summen, die die Regeln exakt festlegen, jede Sicherheitsregel |
+| **Du** | was Geld oder Vertrauen kostet | das Gegenlesen bestätigen, auf Senden drücken |
+
+Das Modell kann gut verstehen, Code kann gut jedes Mal exakt sein. Jeder macht nur seinen Teil, darum ist das Ergebnis bei jedem Lauf gleich.
+
 ## Eine Regel: Das Modell rechnet nie
 
 Jede Zahl kommt aus einem Tool-Aufruf. Der Assistent soll:
@@ -29,6 +41,8 @@ Jede Zahl kommt aus einem Tool-Aufruf. Der Assistent soll:
 | **Gegenlesen** | Vor der Abgabe bestätigst du jeden wichtigen Wert einmal. |
 | **Fristen** | Abgabe und Einspruch exakt nach der AO. |
 | **ELSTER-Plan** | Exakte Eingaben nach ELSTER-Kennzahlen, geprüft gegen die amtlichen Feldregeln. |
+| **Mein ELSTER** | OpenSteuer trägt den Plan in dein eigenes Mein-ELSTER-Formular ein; du prüfst und schickst ab. |
+| **ELSTER-Prüfung** | Mit der offiziellen Version: Die Erklärung wird lokal mit ERiC geprüft, der Bibliothek der Finanzverwaltung, und von einer Seite auf deinem Rechner gesendet. [Mehr](#die-prüfung-von-elster) |
 | **Quellen** | Steuergesetze, ELSTER-Regeln, BMF-Handbücher. [Mehr](/concepts/sources/) |
 
 ## Gegen ELSTER geprüft
@@ -39,6 +53,16 @@ Die Ergebnisse werden mit der Berechnung von ELSTER verglichen. Jede so gefunden
 - Der **Soli auf die Abgeltungsteuer** fällt auch unter der Freigrenze an.
 - **Unterhalt** für mehrere Personen eines Haushalts wird je Person gerechnet.
 - Die **Ländergruppe** kommt aus der amtlichen BMF-Tabelle.
+
+## Die Prüfung von ELSTER
+
+ERiC ist die Bibliothek, die die Finanzverwaltung Steuerprogrammen gibt. Sie prüft eine Erklärung mit genau den Regeln, die ELSTER nutzt. OpenSteuer führt sie auf deinem Rechner aus und gibt ihre Meldungen wörtlich an deinen Assistenten weiter, jeweils mit Kennzahl und Zeile. Der Assistent ergänzt, was ELSTER verlangt, zum Beispiel die Steuerklasse oder eine fehlende Ja/Nein-Angabe, und prüft erneut, bis ELSTER die Erklärung plausibel nennt. Beim Prüfen wird nichts gesendet.
+
+Gesendet wird auf einer Seite, die sich auf deinem Rechner öffnet: Du siehst die Zusammenfassung und das amtliche PDF, wählst deine ELSTER-Zertifikatsdatei, gibst deine PIN ein und drückst auf Senden. Die PIN geht direkt an ERiC, nie über den Assistenten.
+
+<Aside type="note">
+  Direktes Senden braucht eine Hersteller-ID, die ELSTER an OpenSteuer vergibt. Bis sie da ist, trägt OpenSteuer deine Erklärung in dein Mein-ELSTER-Formular ein und du schickst sie dort ab.
+</Aside>
 
 <Aside title="ELSTER hat das letzte Wort">
   Darum enthält der ELSTER-Plan die Erstattung, die ELSTER zeigen muss. Weicht sie ab, ist eine Eingabe falsch, und du findest sie vor dem Absenden.

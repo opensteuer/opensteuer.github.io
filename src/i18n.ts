@@ -67,7 +67,7 @@ const de = {
 		deadline: ['Fristen, exakt', 'Abgabe- und Einspruchsfristen nach der Abgabenordnung, mit Wochenenden und Feiertagen.'],
 	},
 	never: [
-		['Es schickt nie etwas ab', 'Kein Tool meldet sich bei ELSTER an oder übermittelt etwas. Das Absenden ist immer dein eigener Klick.'],
+		['Es schickt nie ohne dich ab', 'Kein Tool meldet sich für dich bei ELSTER an. Gesendet wird nur, wenn du selbst auf Senden drückst; deine PIN sieht der Assistent nie.'],
 		['Es rät nie für dich', 'Schätzungen bleiben offen, bis du sie bestätigst. Belegte Angaben brauchen eine Quelle.'],
 		['Es meldet nichts nach Hause', 'Keine Telemetrie, kein Konto. Dein Fall ist ein Ordner auf deinem Rechner.'],
 		['Es ist keine Steuerberatung', 'Ein transparentes Werkzeug. Bei komplexen Fällen hilft ein Steuerberater oder Lohnsteuerhilfeverein.'],
@@ -152,7 +152,7 @@ const en: typeof de = {
 		deadline: ['Deadlines, exactly', 'Filing and objection deadlines per the Abgabenordnung, with weekends and public holidays.'],
 	},
 	never: [
-		['It never submits', 'No tool logs in to ELSTER or sends anything. Filing is always your own click.'],
+		['It never sends without you', 'No tool logs in to ELSTER for you. A return is sent only when you press send yourself; the assistant never sees your PIN.'],
 		['It never guesses for you', 'Estimates stay open until you confirm them. Verified facts need a source.'],
 		['It never phones home', 'No telemetry, no account. Your case is a folder on your computer.'],
 		['It is not a tax advisor', 'A transparent tool. For complex situations, ask a Steuerberater or a Lohnsteuerhilfeverein.'],

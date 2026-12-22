@@ -10,6 +10,18 @@ Language models are great at conversation and poor at being exact every time. A 
 
 <Flow />
 
+## Who decides what
+
+One question decides where each part of a return belongs: is there one right answer, or many good ones?
+
+| Who | Decides | For example |
+| --- | --- | --- |
+| **Your assistant's model** | what needs judgement | which questions to ask, what your documents say, what ELSTER's message means and what to add |
+| **OpenSteuer** | what has one right answer | every euro of the calculation, ELSTER's field numbers and formats, totals the rules state exactly, every safety rule |
+| **You** | what costs money or trust | confirming the read-back, pressing send |
+
+The model is good at understanding; code is good at being exact every time. Each does only its part, so the result is the same on every run.
+
 ## One rule: the model never computes
 
 Every number comes from a tool call. The assistant is told to:
@@ -29,6 +41,8 @@ Every number comes from a tool call. The assistant is told to:
 | **Read-back** | Before filing you confirm each key value once. |
 | **Deadlines** | Filing and objection, exactly per the AO. |
 | **ELSTER plan** | Exact entries keyed by ELSTER field numbers, checked against the official field rules. |
+| **Mein ELSTER** | OpenSteuer enters the plan into your own Mein ELSTER form; you check and send. |
+| **ELSTER's check** | With the official version: the return is checked locally with ERiC, the tax administration's own library, and sent from a page on your computer. [More](#elsters-own-check) |
 | **Sources** | Tax laws, ELSTER rules, BMF handbooks. [More](/en/concepts/sources/) |
 
 ## Checked against ELSTER
@@ -39,6 +53,16 @@ Results are compared with ELSTER's own calculation. Every rule found that way be
 - The **Soli on the flat tax** applies even below the exemption limit.
 - **Support** for several people in one household is computed per person.
 - The **country group** comes from the official BMF table.
+
+## ELSTER's own check
+
+ERiC is the library the tax administration gives to tax software. It checks a return with exactly the rules ELSTER uses. OpenSteuer runs it on your computer and hands its findings to your assistant word for word, each with field number and form line. The assistant fixes what ELSTER asks for, for example the tax class or a missing yes/no answer, and checks again until ELSTER calls the return plausible. Nothing is sent while checking.
+
+Sending works on a page that opens on your computer: you see the summary and the official PDF, choose your ELSTER certificate file, type your PIN and press send. The PIN goes straight to ERiC, never through the assistant.
+
+<Aside type="note">
+  Direct sending needs a manufacturer ID that ELSTER issues to OpenSteuer. Until it arrives, OpenSteuer enters your return into your Mein ELSTER form and you send it there.
+</Aside>
 
 <Aside title="ELSTER has the final word">
   That's why the ELSTER plan includes the refund ELSTER must show. If it differs, an entry is wrong, and you find it before sending.

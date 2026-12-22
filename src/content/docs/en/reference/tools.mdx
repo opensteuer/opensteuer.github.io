@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: The eleven MCP tools OpenSteuer gives your assistant.
+description: The fifteen MCP tools OpenSteuer gives your assistant.
 ---
 
 Your assistant picks the right tool itself. This list helps you follow its work.
@@ -14,6 +14,15 @@ Your assistant picks the right tool itself. This list helps you follow its work.
 | `next_questions` | the next questions that still change the result |
 | `case_status` | refund, open points, estimates, receipts, read-back |
 | `elster_fill_plan` | exact Mein ELSTER entries, values to compare, expected refund |
+
+## ELSTER
+
+| Tool | Job |
+| --- | --- |
+| `elster_window` | opens your Mein ELSTER window; you log in there yourself |
+| `elster_enter` | enters the confirmed case into your open form and reads every value back; saves, sends and deletes nothing |
+| `elster_check` | checks the return with ELSTER's own rules (ERiC) on your computer: every finding word for word, plus the official PDF |
+| `elster_send` | opens a page on your computer where you choose your certificate, type your PIN and send. Official version only |
 
 ## Calculation
 
@@ -31,4 +40,4 @@ Your assistant picks the right tool itself. This list helps you follow its work.
 | `elster_lookup` | an ELSTER field by number (e.g. `E0120108`), or fields and checks by keyword |
 | `handbook` | search the BMF income tax and wage tax handbooks |
 
-Only `case_open` and `case_update` write; none uses the network.
+Only `case_open` and `case_update` write, and only into your case folder. Nothing reaches the tax office unless you press send.

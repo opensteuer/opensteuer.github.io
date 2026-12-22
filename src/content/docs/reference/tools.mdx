@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: Die elf MCP-Tools, die OpenSteuer deinem Assistenten gibt.
+description: Die fünfzehn MCP-Tools, die OpenSteuer deinem Assistenten gibt.
 ---
 
 Dein Assistent wählt das passende Tool selbst. Die Liste hilft, seine Arbeit nachzuvollziehen.
@@ -14,6 +14,15 @@ Dein Assistent wählt das passende Tool selbst. Die Liste hilft, seine Arbeit na
 | `next_questions` | die nächsten Fragen, die das Ergebnis noch ändern |
 | `case_status` | Erstattung, offene Punkte, Schätzungen, Belege, Gegenlesen |
 | `elster_fill_plan` | exakte Eingaben für Mein ELSTER, Vergleichswerte, erwartete Erstattung |
+
+## ELSTER
+
+| Tool | Aufgabe |
+| --- | --- |
+| `elster_window` | öffnet dein Mein-ELSTER-Fenster; anmelden tust du dich dort selbst |
+| `elster_enter` | trägt den bestätigten Fall in dein geöffnetes Formular ein und liest jeden Wert zurück; speichert, sendet und löscht nichts |
+| `elster_check` | prüft die Erklärung mit den Regeln von ELSTER (ERiC) auf deinem Rechner: jede Meldung wörtlich, dazu das amtliche PDF |
+| `elster_send` | öffnet eine Seite auf deinem Rechner, auf der du dein Zertifikat wählst, deine PIN eingibst und sendest. Nur in der offiziellen Version |
 
 ## Rechnen
 
@@ -31,4 +40,4 @@ Dein Assistent wählt das passende Tool selbst. Die Liste hilft, seine Arbeit na
 | `elster_lookup` | ein ELSTER-Feld per Kennzahl (z. B. `E0120108`) oder Felder und Prüfregeln per Stichwort |
 | `handbook` | Suche in den BMF-Handbüchern zur Einkommen- und Lohnsteuer |
 
-Nur `case_open` und `case_update` schreiben, keines nutzt das Netzwerk.
+Nur `case_open` und `case_update` schreiben, und nur in deinen Fall-Ordner. Beim Finanzamt kommt nichts an, solange du nicht auf Senden drückst.
