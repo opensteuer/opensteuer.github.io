@@ -15,6 +15,14 @@ const de = {
 	h1b: 'von Anfang bis Ende.',
 	lead: 'Von deinen Belegen bis zu den exakten Eingaben für ELSTER. Dein KI-Assistent liest deine Unterlagen, OpenSteuer prüft die amtlichen Richtlinien, zitiert das Gesetz und rechnet jeden Euro exakt. Abschicken tust du selbst, deine Daten bleiben auf deinem Rechner.',
 	start: 'Loslegen',
+	demoButton: 'Demo ansehen',
+	demo: {
+		kicker: 'So sieht es aus',
+		title: 'Ein Satz, und die Anlage N füllt sich',
+		lead: 'Claude Code mit OpenSteuer rechts, Mein ELSTER links. Der Assistent liest die Belege, OpenSteuer rechnet und erstellt die exakten Eingaben, dann trägt er sie Feld für Feld ins Formular ein. Abgeschickt wird nichts.',
+		note: 'Echte Aufnahme, beschleunigt. Fiktive Beispieldaten (Max Mustermann).',
+		aria: 'Video: Claude Code trägt mit OpenSteuer eine Anlage N in Mein ELSTER ein',
+	},
 	worksWith: 'Funktioniert mit',
 	anyHost: 'jeder MCP-Host',
 	run: {
@@ -101,6 +109,14 @@ const en: typeof de = {
 	h1b: 'end to end.',
 	lead: 'From your documents to the exact ELSTER entries. Your AI assistant reads your documents; OpenSteuer checks the official guidelines, cites the law and computes every euro. You file it yourself, and your data stays on your machine.',
 	start: 'Get started',
+	demoButton: 'Watch the demo',
+	demo: {
+		kicker: 'See it in action',
+		title: 'One sentence, and the Anlage N fills itself',
+		lead: 'Claude Code with OpenSteuer on the right, Mein ELSTER on the left. The assistant reads the documents, OpenSteuer computes the exact entries, then it types them into the form field by field. Nothing is sent.',
+		note: 'Real recording, sped up. Fictional sample data (Max Mustermann).',
+		aria: 'Video: Claude Code with OpenSteuer fills an Anlage N in Mein ELSTER',
+	},
 	worksWith: 'Works with',
 	anyHost: 'any MCP host',
 	run: {

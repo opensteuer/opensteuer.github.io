@@ -27,6 +27,7 @@ const s = t(lang);
 		<p class="lead">{s.lead}</p>
 		<div class="actions">
 			<LinkButton href={`${base(lang)}/start/install/`} icon="right-arrow">{s.start}</LinkButton>
+			<LinkButton href="#demo" variant="secondary">{s.demoButton}</LinkButton>
 			{LAUNCHED && <LinkButton href={REPO} variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>}
 		</div>
 		<div class="works notranslate" translate="no">
